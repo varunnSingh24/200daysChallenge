@@ -2,7 +2,7 @@
 
 The official site for **LockedIn**: a 200-day public transformation from fat → fit → stage-ready, starting **1 December 2026**.
 
-- **3D hero**: a steel padlock that clicks shut as you scroll, orbited by a 200-tick "day ring" that lights up as the days are completed.
+- **3D hero**: a loaded Olympic barbell. On load, the plates slide on one per phase (25 → 20 → 10 → 5 kg) and the collar clamps shut, which is the "locked in" moment. The 20 kg plate is a 200-day dial with one tick per day that lights up as the days are completed. On scroll, the bar turns to profile and rolls behind the content.
 - **Live countdown / day counter**: counts down to Day 1, then shows "Day X of 200" plus the time left today (India time).
 - **The Log**: a 200-cell grid. Past days light up, today pulses, and clicking a day shows that day's note, weight and reel.
 - **The Five**: a 5-step application for the 5 free coaching spots, with built-in seriousness checks (described below).
@@ -93,7 +93,7 @@ Then open http://localhost:8000. Because the site uses ES modules, it has to be 
 index.html              page structure and copy
 assets/css/style.css    all styling (brand tokens at the top)
 assets/js/config.js     ← your settings, stats and daily log
-assets/js/scene.js      Three.js padlock and 200-day ring
+assets/js/scene.js      Three.js barbell, plate loading and 200-day dial
 assets/js/main.js       loader, scroll animation, countdown, log grid
 assets/js/apply.js      application form, Lock Score, submission
 assets/vendor/          three.js, GSAP, ScrollTrigger, Lenis

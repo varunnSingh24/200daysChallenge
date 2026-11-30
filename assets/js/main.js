@@ -49,6 +49,7 @@
     setTimeout(() => {
       loader.classList.add("is-done");
       document.body.classList.remove("is-loading");
+      window.dispatchEvent(new Event("site:ready"));
       intro();
     }, 450);
   }
