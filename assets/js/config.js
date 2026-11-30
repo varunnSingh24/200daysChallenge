@@ -24,8 +24,8 @@ window.LOCKEDIN = {
       cadence: "1 reel. Every single day.",
     },
     youtube: {
-      handle: "LockedIn",
-      url: "https://youtube.com/",
+      handle: "@varunnsinghworld",
+      url: "https://youtube.com/@varunnsinghworld",
       cadence: "Long-form breakdowns, vlogs & full workouts.",
     },
   },
