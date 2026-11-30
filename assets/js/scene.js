@@ -20,6 +20,7 @@ function currentDay() {
   return Math.max(0, Math.min(TOTAL, d));
 }
 const TODAY = currentDay();
+const IG_HANDLE = (((CFG.socials || {}).instagram || {}).handle || "").toUpperCase();
 
 const canvas = document.getElementById("scene");
 function signalReady() {
@@ -143,8 +144,8 @@ const FONT_DISPLAY = '"Anton", Impact, "Arial Narrow", sans-serif';
 const PLATES = [
   { kg: 25, r: 0.9, t: 0.22 },
   { kg: 20, r: 0.9, t: 0.19, dial: true },
-  { kg: 10, r: 0.66, t: 0.14, label: ["200 DAYS", "10 KG"] },
-  { kg: 5, r: 0.5, t: 0.1, label: ["LOCKED IN", "5 KG"] },
+  { kg: 10, r: 0.66, t: 0.14, label: ["LOCKED IN", "10 KG"] },
+  { kg: 5, r: 0.5, t: 0.1, label: [IG_HANDLE || "LOCKED IN", "5 KG"] },
 ];
 const GAP = 0.012;
 const HUB_R = 0.105;
@@ -190,8 +191,8 @@ function drawDial() {
   }
   c.shadowBlur = 0;
   c.fillStyle = "rgba(243,239,232,0.72)";
-  c.font = `600 30px ${FONT_MONO}`;
-  textAround(c, "LOCKED IN ✦ 200 DAYS ✦ FAT → FIT → STAGE ✦ ", S, S, 0.69 * k);
+  c.font = `600 27px ${FONT_MONO}`;
+  textAround(c, `LOCKED IN ✦ 200 DAYS ✦ ${IG_HANDLE ? IG_HANDLE + " ✦ " : ""}FAT → FIT → STAGE ✦ `, S, S, 0.69 * k);
   dialTex.needsUpdate = true;
 }
 
@@ -205,8 +206,13 @@ function labelTexture(rIn, rOut, top, bottom) {
     const S = 256, k = S / rOut, rMid = ((rIn + rOut) / 2) * k;
     c.clearRect(0, 0, 512, 512);
     c.fillStyle = "#ff4d1a";
-    c.font = `${Math.round((rOut - rIn) * k * 0.62)}px ${FONT_DISPLAY}`;
+    let fs = Math.round((rOut - rIn) * k * 0.62);
+    c.font = `${fs}px ${FONT_DISPLAY}`;
+    const maxArc = Math.PI * rMid * 0.92; // keep the top text within the upper half
+    const w = c.measureText(top).width;
+    if (w > maxArc) { fs = Math.floor(fs * maxArc / w); c.font = `${fs}px ${FONT_DISPLAY}`; }
     textOnArc(c, top, S, S, rMid, -Math.PI / 2, false);
+    c.font = `${Math.round((rOut - rIn) * k * 0.5)}px ${FONT_DISPLAY}`;
     c.fillStyle = "rgba(243,239,232,0.7)";
     textOnArc(c, bottom, S, S, rMid, Math.PI / 2, true);
     tex.needsUpdate = true;
@@ -277,9 +283,14 @@ const sweeps = [];
   const cBody = cylX(0.175, 0.15, chromeMat, 0, 48);
   const cRing = new THREE.Mesh(new THREE.TorusGeometry(0.178, 0.012, 12, 64), emberMat);
   cRing.rotation.y = Math.PI / 2;
-  const lever = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.06), chromeMat);
-  lever.geometry.translate(0, 0.1, 0);
-  lever.position.set(0, 0.2, 0);
+  // Lever pivots on top of the collar: upright while sliding on, folds flat
+  // along the bar (pointing outward) when it clamps.
+  const lever = new THREE.Group();
+  lever.position.set(0, 0.18, 0);
+  const leverArm = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 0.06), chromeMat);
+  leverArm.geometry.translate(0, 0.15, 0);
+  lever.add(leverArm);
+  lever.userData.fold = -s * Math.PI / 2;
   collar.add(cBody, cRing, lever);
   const collarHome = s * (x + 0.075);
   collar.position.x = collarHome;
@@ -379,7 +390,7 @@ function animateLoad(time) {
       const e = lever ? easeOutCubic(p) : easeOutBack(p);
       part.position.x = home + side * (1 - e) * 3.2;
       part.visible = p > 0;
-      if (lever) lever.rotation.x = -1.2 * (1 - smooth(0.6, 1, p)); // lever snaps down
+      if (lever) lever.rotation.z = lever.userData.fold * smooth(0.55, 1, p); // lever snaps flat
     });
   });
   if (lt > COLLAR_END && !clamped) {
@@ -414,19 +425,19 @@ function loop() {
 
   // Hero: 3/4 view, near plates big on the right. Scroll: turn to profile, centre, recede.
   const p1 = smooth(0, 1.4, scrollT);
-  const heroX = mobile ? 0.55 : 1.55;
+  const heroX = mobile ? 0.5 : 1.0;
   const heroY = mobile ? 0.95 : -0.45;
   root.position.x = THREE.MathUtils.lerp(heroX, 0, p1);
   root.position.y = THREE.MathUtils.lerp(heroY, 0.1, p1) + Math.sin(t * 0.8) * 0.05;
   root.position.z = THREE.MathUtils.lerp(0, -4, smooth(0.6, 2.5, scrollT)) + (1 - ie) * -5;
-  root.scale.setScalar((mobile ? 0.5 : 0.95) * (0.7 + 0.3 * ie));
+  root.scale.setScalar((mobile ? 0.62 : 1.25) * (0.7 + 0.3 * ie));
 
   const heroYaw = mobile ? -1.32 : -1.22;
   root.rotation.y = THREE.MathUtils.lerp(heroYaw, -0.12, p1) + mouse.x * 0.25 + Math.sin(t * 0.3) * 0.06;
   root.rotation.x = THREE.MathUtils.lerp(0.18, 0.08, p1) + mouse.y * 0.1;
   root.rotation.z = THREE.MathUtils.lerp(0.1, 0.04, p1);
 
-  bar.rotation.x = reduceMotion ? 0 : t * 0.12 + scrollT * 1.1; // slow roll
+  bar.rotation.x = reduceMotion ? 0 : Math.sin(t * 0.5) * 0.06 + scrollT * 1.1; // still in the hero so the engraving reads; rolls on scroll
   sweeps.forEach((s) => (s.rotation.z = reduceMotion ? 0 : -t * 0.9));
 
   clickFlash = Math.max(0, clickFlash - dt * 1.6);

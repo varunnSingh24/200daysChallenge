@@ -19,8 +19,8 @@ window.LOCKEDIN = {
   /* ---------- Socials (replace with your real links) ---------- */
   socials: {
     instagram: {
-      handle: "@lockedin.200",
-      url: "https://instagram.com/",
+      handle: "@_varunnsingh24",
+      url: "https://instagram.com/_varunnsingh24",
       cadence: "1 reel. Every single day.",
     },
     youtube: {
