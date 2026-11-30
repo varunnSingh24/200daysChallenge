@@ -41,23 +41,16 @@ Also update `stats.currentWeightKg` / `currentBodyFat` when you weigh in, and `s
 
 Set `form.provider` in `config.js`:
 
-### Option A: Google Sheet (recommended: a free, sortable applicant tracker)
-1. Create a Google Sheet, then open **Extensions → Apps Script** and paste:
-   ```js
-   function doPost(e) {
-     const ss = SpreadsheetApp.getActiveSpreadsheet();
-     const sheet = ss.getSheetByName('Applications') || ss.insertSheet('Applications');
-     const data = JSON.parse(e.postData.contents);
-     const headers = sheet.getLastRow() ? sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0] : [];
-     Object.keys(data).forEach(k => { if (!headers.includes(k)) headers.push(k); });
-     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-     sheet.appendRow(headers.map(h => data[h] ?? ''));
-     return ContentService.createTextOutput('ok');
-   }
-   ```
-2. **Deploy → New deployment → Web app**, with "Execute as: Me" and "Who has access: Anyone". Copy the URL.
-3. In `config.js`: `provider: "googlesheet", endpoint: "<that URL>"`.
-4. Sort the sheet by `lockScore` to see your strongest applicants first.
+### Option A: Google Sheet (set up, recommended)
+A sheet called **LockedIn — Applications** already exists in your Google Drive, with all the columns in place. Two of them, `status` and `myNotes`, are for you to fill in while reviewing.
+
+1. Open the sheet, then **Extensions → Apps Script**. Delete the starter code and paste in everything from [`tools/google-apps-script.gs`](tools/google-apps-script.gs). Save.
+2. Optional: choose `setup` in the function dropdown and click **Run**. It freezes the header, adds a status dropdown (New / Shortlisted / Call booked / Accepted / Waitlist / Rejected) and colour-codes the tiers.
+3. **Deploy → New deployment →** gear icon **→ Web app**. Set "Execute as: **Me**" and "Who has access: **Anyone**", then click Deploy. Approve the Google permission prompt when it appears.
+4. Copy the **Web app URL** (it ends in `/exec`) and paste it into `config.js → form.endpoint`.
+5. Sort by `lockScore` or filter by `tier` to see your strongest applicants.
+
+If you edit the script later, use **Deploy → Manage deployments → Edit → New version**. That keeps the same URL.
 
 ### Option B: Formspree
 Create a form at formspree.io, then set `provider: "formspree", endpoint: "https://formspree.io/f/xxxx"`.

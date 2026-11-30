@@ -40,8 +40,10 @@ window.LOCKEDIN = {
   //   "web3forms"   → endpoint: "https://api.web3forms.com/submit", accessKey: "..."
   //   "googlesheet" → endpoint: your Apps Script web-app URL
   //   "email"       → no backend; opens the applicant's email app, sent to applyEmail
+  // Google Sheet: "LockedIn — Applications" in your Drive. Paste the Apps Script
+  // web-app URL into `endpoint`. Until then, the form falls back to email.
   form: {
-    provider: "email",
+    provider: "googlesheet",
     endpoint: "",
     accessKey: "",
     applyEmail: "you@example.com",
