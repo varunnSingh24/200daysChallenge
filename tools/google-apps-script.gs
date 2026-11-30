@@ -31,8 +31,15 @@ const MANUAL_COLUMNS = ['status', 'myNotes', 'emailedAt'];
 const SKIP = ['pledge', '_gotcha'];
 const STATUSES = ['New', 'Shortlisted', 'Call booked', 'Accepted', 'Waitlist', 'Rejected'];
 
+// The "LockedIn — Applications" sheet. Lets this script also work when it is
+// created on script.google.com instead of from the sheet's Extensions menu.
+const SHEET_ID = '1NDZjQHeexD4F4aP_zlPhmPxdYcWL-JnoLh3PbgFL_YE';
+
+function ss_() {
+  return SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SHEET_ID);
+}
 function sheet_() {
-  return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  return ss_().getSheets()[0];
 }
 function headers_(sh) {
   return sh.getLastColumn() > 0 ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].filter(String) : [];
@@ -81,7 +88,7 @@ function json_(obj) {
 function notifyMe_(d) {
   const me = Session.getEffectiveUser().getEmail();
   if (!me) return;
-  const url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  const url = ss_().getUrl();
   const subject = 'LockedIn application: ' + (d.tier || '') + ' ' + (d.lockScore || '') + '/100 · ' + (d.name || 'Unknown');
   const body = [
     'New application for LockedIn 200.',
@@ -169,7 +176,7 @@ function rejectionEmail_(name) {
 
 // ---------- One-time setup ----------
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   const sh = sheet_();
   sh.setName('Applications');
 
