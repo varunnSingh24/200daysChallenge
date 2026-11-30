@@ -129,11 +129,11 @@
 
   // Stats
   const st = CFG.stats || {};
-  const kg = (v) => (v == null ? "—" : `${v}<span class="unit">kg</span>`);
+  const kg = (v) => (v == null ? "TBA" : `${v}<span class="unit">kg</span>`);
   $("#statStartW").innerHTML = kg(st.startWeightKg);
   $("#statCurW").innerHTML = kg(st.currentWeightKg);
   $("#statBF").innerHTML = st.currentBodyFat != null ? `${st.currentBodyFat}<span class="unit">%</span>` :
-    (st.startBodyFat != null ? `${st.startBodyFat}<span class="unit">%</span>` : "—");
+    (st.startBodyFat != null ? `${st.startBodyFat}<span class="unit">%</span>` : "TBA");
 
   // ---------- Countdown / Day counter ----------
   const cd = { D: $("#cdD"), H: $("#cdH"), M: $("#cdM"), S: $("#cdS") };
@@ -217,7 +217,7 @@
     if (e && e.title) bits.push(e.title);
     if (e && e.weightKg) bits.push(`${e.weightKg} kg`);
     if (e && e.note) bits.push(e.note);
-    detailText.textContent = bits.length ? bits.join(" — ") : (i === today ? "Today. In progress. The reel drops tonight." : "Locked. Another day done.");
+    detailText.textContent = bits.length ? bits.join(" · ") : (i === today ? "Today. In progress. The reel drops tonight." : "Locked. Another day done.");
     if (e && e.reel) { detailLink.href = e.reel; detailLink.hidden = false; } else detailLink.hidden = true;
   }
   grid.addEventListener("click", (ev) => {
@@ -229,9 +229,9 @@
 
   // ---------- Manifesto: split into words ----------
   const man = $("#manifesto");
-  const hot = new Set(["discipline", "doing", "public", "lock-in.", "stage."]);
+  const hot = new Set(["discipline", "doing", "public", "lock-in", "stage"]);
   man.innerHTML = man.textContent.trim().split(/\s+/).map((w) =>
-    `<span class="w${hot.has(w.toLowerCase().replace(/[—,]/g, "")) ? " w--hot" : ""}">${w}</span>`).join(" ");
+    `<span class="w${hot.has(w.toLowerCase().replace(/[.,:;!?]/g, "")) ? " w--hot" : ""}">${w}</span>`).join(" ");
 
   // ---------- Intro + scroll animations ----------
   function intro() {

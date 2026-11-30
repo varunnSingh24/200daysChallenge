@@ -59,7 +59,7 @@
       const v = el.value.trim();
       let bad = false;
       if (el.required && !v) bad = true;
-      else if (el.minLength > 0 && v.length < el.minLength) { bad = true; msg = msg || `Give it more thought — at least ${el.minLength} characters.`; }
+      else if (el.minLength > 0 && v.length < el.minLength) { bad = true; msg = msg || `Give it more thought. At least ${el.minLength} characters.`; }
       else if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { bad = true; msg = msg || "That email doesn't look right."; }
       else if (el.type === "number" && v) {
         const n = Number(v);
@@ -86,7 +86,7 @@
     // special rules
     if (i === 0) {
       const age = Number(form.age.value);
-      if (age && age < 18) { form.age.classList.add("is-invalid"); firstBad = firstBad || form.age; msg = "LockedIn coaching is 18+ only. Follow the free daily content instead — and apply when you're 18."; }
+      if (age && age < 18) { form.age.classList.add("is-invalid"); firstBad = firstBad || form.age; msg = "LockedIn coaching is 18+ only. Follow the free daily content instead, and apply when you're 18."; }
     }
     if (i === steps.length - 1) {
       const p = form.pledge.value.trim().toUpperCase().replace(/\s+/g, " ");
@@ -201,12 +201,12 @@
 
   function summaryText(d, sc) {
     return [
-      `LOCKEDIN APPLICATION — ${d.name}`,
+      `LOCKEDIN APPLICATION: ${d.name}`,
       `Lock Score: ${sc.lockScore}/100 (${sc.tier})${sc.flags.length ? " · Flags: " + sc.flags.join(", ") : ""}`,
       "",
       `Age: ${d.age} · ${d.gender} · ${d.city}`,
       `Instagram: ${d.instagram} · WhatsApp: ${d.phone} · Email: ${d.email}`,
-      `Height ${d.heightCm} cm · Weight ${d.weightKg} kg · BMI ${sc.bmi ?? "—"}`,
+      `Height ${d.heightCm} cm · Weight ${d.weightKg} kg · BMI ${sc.bmi ?? "n/a"}`,
       `Experience: ${d.experience} · Activity: ${d.activity} · Diet: ${d.diet} · Gym: ${d.gym} · Sleep: ${d.sleep}`,
       `Medical: ${d.medical}`,
       `Goal: ${d.goal}`,
@@ -279,18 +279,18 @@
       document.querySelector(".form-progress").hidden = true;
       document.getElementById("formSteps").hidden = true;
       done.hidden = false;
-      if (waitlist) document.getElementById("doneText").textContent = "All five spots are taken — you're on the waitlist. If anyone drops (and some will), I'll look here first.";
+      if (waitlist) document.getElementById("doneText").textContent = "All five spots are taken, so you're on the waitlist. If anyone drops (and some will), I'll look here first.";
       if (res.mode === "mailto") {
         const a = document.getElementById("doneMailto");
         a.href = res.href;
         a.hidden = false;
         done.querySelector("h3").textContent = "Almost locked in.";
-        document.getElementById("doneText").textContent = "One last step: tap below to send your application from your email app. Every application is read personally — the five are contacted on Instagram.";
+        document.getElementById("doneText").textContent = "One last step: tap below to send your application from your email app. Every application is read personally. The five are contacted on Instagram.";
         window.location.href = res.href;
       }
     } catch (err) {
       console.error(err);
-      errorEl.textContent = "Couldn't send right now. Check your connection and try again — your answers are saved.";
+      errorEl.textContent = "Couldn't send right now. Check your connection and try again. Your answers are saved.";
       submitBtn.disabled = false;
       submitBtn.textContent = "Lock in my application 🔒";
     }

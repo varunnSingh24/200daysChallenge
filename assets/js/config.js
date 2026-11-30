@@ -60,7 +60,7 @@ window.LOCKEDIN = {
 
   /* ---------- The daily log ----------
      Add one object per day. Every field except `day` is optional.
-     { day: 1, title: "Day 1 — The lock clicks", weightKg: 92.4,
+     { day: 1, title: "The lock clicks", weightKg: 92.4,
        note: "Fasted cardio + push day.", reel: "https://instagram.com/reel/..." }
   */
   log: [
