@@ -44,7 +44,7 @@ window.LOCKEDIN = {
   // web-app URL into `endpoint`. Until then, the form falls back to email.
   form: {
     provider: "googlesheet",
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbzNoXHNfv8xLmdw7Y14h5AwwNNwtwc1fCW5IyMYoh14x3zFcMJXnuL1juIyhmTBGZLZGQ/exec",
     accessKey: "",
     applyEmail: "you@example.com",
   },
