@@ -15,7 +15,7 @@ const EMBER = new THREE.Color("#ff4d1a");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function currentDay() {
-  const start = new Date(CFG.startDate || "2026-12-01T00:00:00+05:30").getTime();
+  const start = new Date(CFG.startDate || "2026-12-03T00:00:00+05:30").getTime();
   const d = Math.floor((Date.now() - start) / 86400000) + 1;
   return Math.max(0, Math.min(TOTAL, d));
 }

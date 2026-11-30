@@ -6,7 +6,7 @@
 
   const CFG = window.LOCKEDIN || {};
   const TOTAL = CFG.totalDays || 200;
-  const START = new Date(CFG.startDate || "2026-12-01T00:00:00+05:30");
+  const START = new Date(CFG.startDate || "2026-12-03T00:00:00+05:30");
   const DAY_MS = 86400000;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGSAP = typeof window.gsap !== "undefined";
@@ -225,6 +225,7 @@
     if (c) showDay(Number(c.dataset.day));
   });
   if (today > 0) showDay(today);
+  else detailText.textContent = `Tap any locked day to see what happened. Day 1 drops ${fmtDate(START)}.`;
 
   // ---------- Manifesto: split into words ----------
   const man = $("#manifesto");

@@ -1,6 +1,6 @@
 # LockedIn — 200 Days
 
-The official site for **LockedIn**: a 200-day public transformation from fat → fit → stage-ready, starting **1 December 2026**.
+The official site for **LockedIn**: a 200-day public transformation from fat → fit → stage-ready, starting **3 December 2026**.
 
 - **3D hero**: a loaded Olympic barbell. On load, the plates slide on one per phase (25 → 20 → 10 → 5 kg) and the collar clamps shut, which is the "locked in" moment. The 20 kg plate is a 200-day dial with one tick per day that lights up as the days are completed. On scroll, the bar turns to profile and rolls behind the content.
 - **Live countdown / day counter**: counts down to Day 1, then shows "Day X of 200" plus the time left today (India time).
@@ -22,7 +22,7 @@ Everything you need to change lives in this file.
 | `socials.instagram.url` / `.handle` | Your real Instagram link and @handle |
 | `socials.youtube.url` / `.handle` | Your YouTube channel link and name |
 | `form.*` | Where applications go (see section 3) |
-| `startDate` | Already set to `2026-12-01T00:00:00+05:30` |
+| `startDate` | Already set to `2026-12-03T00:00:00+05:30` |
 
 ## 2. Daily routine: update the log
 
