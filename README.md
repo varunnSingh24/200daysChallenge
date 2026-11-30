@@ -5,7 +5,7 @@ The official site for **LockedIn**: a 200-day public transformation from fat →
 - **3D hero**: a loaded Olympic barbell. On load, the plates slide on one per phase (25 → 20 → 10 → 5 kg) and the collar clamps shut, which is the "locked in" moment. The 20 kg plate is a 200-day dial with one tick per day that lights up as the days are completed. On scroll, the bar turns to profile and rolls behind the content.
 - **Live countdown / day counter**: counts down to Day 1, then shows "Day X of 200" plus the time left today (India time).
 - **The Log**: a 200-cell grid. Past days light up, today pulses, and clicking a day shows that day's note, weight and reel.
-- **The Five**: a 5-step application for the 5 free coaching spots, with built-in seriousness checks (described below).
+- **The Five**: a 5-step application for the 5 free coaching spots, with built-in seriousness checks (described below). After applying, people land on a branded "Wait for it." thank-you page (`thank-you.html`).
 - **Content and socials**: the content pillars, the 4-phase arc, the Body + Mind tracks, the 7 rules, and links to Instagram and YouTube.
 
 The site is plain HTML, CSS and JS with no build step. Three.js, GSAP and Lenis are vendored in `assets/vendor/`, so nothing depends on a CDN except Google Fonts.
@@ -41,16 +41,24 @@ Also update `stats.currentWeightKg` / `currentBodyFat` when you weigh in, and `s
 
 Set `form.provider` in `config.js`:
 
-### Option A: Google Sheet (set up, recommended)
-A sheet called **LockedIn — Applications** already exists in your Google Drive, with all the columns in place. Two of them, `status` and `myNotes`, are for you to fill in while reviewing.
+### Option A: Google Sheet (set up, recommended, free)
+A sheet called **LockedIn — Applications** already exists in your Google Drive. It costs nothing and has no limit on applications. The script also emails you about each new application and sends a welcome email when you accept someone.
 
 1. Open the sheet, then **Extensions → Apps Script**. Delete the starter code and paste in everything from [`tools/google-apps-script.gs`](tools/google-apps-script.gs). Save.
-2. Optional: choose `setup` in the function dropdown and click **Run**. It freezes the header, adds a status dropdown (New / Shortlisted / Call booked / Accepted / Waitlist / Rejected) and colour-codes the tiers.
-3. **Deploy → New deployment →** gear icon **→ Web app**. Set "Execute as: **Me**" and "Who has access: **Anyone**", then click Deploy. Approve the Google permission prompt when it appears.
+2. Choose `setup` in the function dropdown and click **Run**. Allow the permissions Google asks for; they let the script send email from your account. Setup adds the status dropdown, colours the tiers, and turns on the automatic acceptance email.
+3. **Deploy → New deployment →** gear icon **→ Web app**. Set "Execute as: **Me**" and "Who has access: **Anyone**", then click Deploy.
 4. Copy the **Web app URL** (it ends in `/exec`) and paste it into `config.js → form.endpoint`.
-5. Sort by `lockScore` or filter by `tier` to see your strongest applicants.
+
+**Choosing your five:**
+- Each new application arrives in the sheet, and you get an email with the applicant's name, score and tier.
+- Sort by `lockScore` or filter by `tier`, then set each person's `status`: New → Shortlisted → Call booked → **Accepted**, or Waitlist or Rejected.
+- Setting **Accepted** emails that applicant a welcome message, once only. It asks them to reply "I AM LOCKED IN" within 48 hours, and the `emailedAt` column records when it was sent.
+- Rejection emails are off by default. To turn them on, set `sendRejectionEmail: true` at the top of the script.
+- After you accept someone, raise `spotsFilled` in `config.js`. At 5, the form switches to a waitlist.
 
 If you edit the script later, use **Deploy → Manage deployments → Edit → New version**. That keeps the same URL.
+
+The free Google account limit is about 100 emails a day, which is far more than you need here.
 
 ### Option B: Formspree
 Create a form at formspree.io, then set `provider: "formspree", endpoint: "https://formspree.io/f/xxxx"`.

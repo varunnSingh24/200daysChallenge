@@ -275,6 +275,13 @@
     try {
       const res = await send(payload, text);
       try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+      try { sessionStorage.setItem("lockedin.firstName", (d.name || "").split(/\s+/)[0]); } catch (_) {}
+      const thankYou = "thank-you.html" + (waitlist ? "?waitlist=1" : "");
+
+      // Sent to the sheet / form service: go straight to the thank-you page.
+      if (res.mode === "sent") { window.location.href = thankYou; return; }
+
+      // Email fallback: the applicant still has to press send in their mail app.
       form.hidden = true;
       document.querySelector(".form-progress").hidden = true;
       document.getElementById("formSteps").hidden = true;
@@ -286,6 +293,7 @@
         a.hidden = false;
         done.querySelector("h3").textContent = "Almost locked in.";
         document.getElementById("doneText").textContent = "One last step: tap below to send your application from your email app. Every application is read personally. The five are contacted on Instagram.";
+        a.addEventListener("click", () => setTimeout(() => (window.location.href = thankYou), 1500), { once: true });
         window.location.href = res.href;
       }
     } catch (err) {

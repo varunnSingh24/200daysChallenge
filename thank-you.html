@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wait For It | LockedIn</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .ty { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    .ty__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--gutter); }
+    .ty__main { flex: 1; display: grid; place-items: center; padding: 40px var(--gutter) 70px; }
+    .ty__inner { width: 100%; max-width: 1100px; }
+    #embers { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .glow { position: fixed; z-index: 0; left: 50%; top: 38%; width: 900px; height: 900px; max-width: 160vw; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,77,26,.22), transparent 62%); pointer-events: none; }
+
+    .ty__lock { color: var(--ember); width: 64px; margin-bottom: 26px; filter: drop-shadow(0 0 24px rgba(255,77,26,.55)); }
+    .ty__lock .sh { transform: translateY(-11px); animation: shut .55s .5s cubic-bezier(.6,-0.5,.4,1.6) forwards; }
+    @keyframes shut { to { transform: translateY(0); } }
+    .ty__lock.flash { animation: flash .9s 1.05s ease-out; }
+    @keyframes flash { 0% { filter: drop-shadow(0 0 0 rgba(255,77,26,0)); } 30% { filter: drop-shadow(0 0 50px rgba(255,77,26,1)); } 100% { filter: drop-shadow(0 0 24px rgba(255,77,26,.55)); } }
+
+    .ty__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--ember); margin: 0 0 18px; }
+    .ty__eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 12px var(--ember); animation: blink 1.4s infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    .ty__title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .86; font-size: clamp(76px, 15vw, 230px); letter-spacing: -0.005em; }
+    .ty__title .l { display: inline-block; opacity: 0; transform: translateY(40%); animation: up .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    .ty__title .ty-dot { color: var(--ember); }
+    .ty__title .ty-dot .l { animation: up .5s cubic-bezier(.2,.8,.2,1) forwards, pulse-dot 1.6s 2.2s ease-in-out infinite; }
+    @keyframes up { to { opacity: 1; transform: none; } }
+    @keyframes pulse-dot { 50% { opacity: .2; } }
+
+    .ty__lead { max-width: 620px; margin: 28px 0 0; font-size: clamp(17px, 1.6vw, 21px); color: #d5d0c7; }
+    .ty__lead b { color: var(--text); }
+
+    .ty__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-top: 54px; }
+    .ty__card { border: 1px solid var(--line); border-radius: 22px; background: rgba(17,17,19,.82); backdrop-filter: blur(10px); padding: 28px; min-width: 0; }
+    .ty__card h2 { margin: 0 0 18px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+    .steps li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+    .steps .n { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+    .steps li.is-now .n { border-color: var(--ember); background: var(--ember); color: #0b0503; font-weight: 700; }
+    .steps b { display: block; font-size: 16px; margin: 6px 0 4px; }
+    .steps span { color: #aaa59c; font-size: 14px; }
+
+    .cd { display: flex; gap: 8px; margin: 4px 0 20px; }
+    .cd > div { flex: 1; text-align: center; padding: 12px 6px 9px; border: 1px solid var(--line); border-radius: 12px; background: rgba(10,10,11,.6); }
+    .cd b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .cd span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .ty__card p { margin: 0 0 18px; color: #bdb8af; font-size: 14px; }
+    .ty__ctas { display: grid; gap: 10px; }
+    .ty__ctas .btn { width: 100%; }
+    .ty__note { margin-top: 26px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 860px) { .ty__grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ty__title .l { opacity: 1; transform: none; }
+      .ty__lock .sh { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="ty">
+    <header class="ty__top">
+      <a href="./" class="brand" aria-label="LockedIn home">
+        <svg class="brand__icon" viewBox="0 0 24 28" width="20" height="24" aria-hidden="true">
+          <path d="M6 12 V8 a6 6 0 0 1 12 0 V12" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <rect x="2" y="11" width="20" height="16" rx="3" fill="currentColor"/>
+        </svg>
+        <span>LOCKED<b>IN</b></span>
+      </a>
+      <a href="./" class="btn btn--sm btn--ghost">Back to site</a>
+    </header>
+
+    <main class="ty__main">
+      <div class="ty__inner">
+        <svg class="ty__lock flash" viewBox="0 0 64 80" aria-hidden="true">
+          <path class="sh" d="M16 36 V22 a16 16 0 0 1 32 0 V36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <rect x="6" y="34" width="52" height="42" rx="8" fill="currentColor"/>
+          <circle cx="32" cy="52" r="5" fill="#0a0a0b"/><rect x="30" y="54" width="4" height="10" rx="2" fill="#0a0a0b"/>
+        </svg>
+
+        <p class="ty__eyebrow" id="eyebrow">Application locked in</p>
+        <h1 class="ty__title" id="title" aria-label="Wait for it.">WAIT FOR IT.</h1>
+        <p class="ty__lead" id="lead">Your application is in. I read every single one myself, not a bot, not a team. If you're one of the five, you'll hear from me.</p>
+
+        <div class="ty__grid">
+          <section class="ty__card" aria-labelledby="nextTitle">
+            <h2 id="nextTitle">What happens next</h2>
+            <ol class="steps">
+              <li class="is-now"><span class="n">1</span><div><b>I review every application</b><span>Your answers, your commitment, your why. Honesty beats a perfect starting point.</span></div></li>
+              <li><span class="n">2</span><div><b>The shortlist gets a DM</b><span>From <strong class="ig-handle">@_varunnsingh24</strong> on Instagram. Follow the page so my message doesn't land in your requests.</span></div></li>
+              <li><span class="n">3</span><div><b>Five get locked in</b><span>The five are announced on my page and start the 200 days alongside me.</span></div></li>
+            </ol>
+          </section>
+
+          <aside class="ty__card" aria-labelledby="whileTitle">
+            <h2 id="whileTitle" class="cd-label">Day 1 begins in</h2>
+            <div class="cd" aria-live="off">
+              <div><b id="d">00</b><span id="dl">days</span></div>
+              <div><b id="h">00</b><span>hrs</span></div>
+              <div><b id="m">00</b><span>min</span></div>
+              <div><b id="s">00</b><span>sec</span></div>
+            </div>
+            <p>While you wait, start acting like you got picked. The daily reels are free for everyone.</p>
+            <div class="ty__ctas">
+              <a class="btn btn--ember" id="igBtn" href="https://instagram.com/" target="_blank" rel="noopener">Follow on Instagram →</a>
+              <a class="btn btn--ghost" id="ytBtn" href="https://youtube.com/" target="_blank" rel="noopener">Subscribe on YouTube</a>
+            </div>
+          </aside>
+        </div>
+
+        <p class="ty__note">Applied once? That's enough. Duplicate applications aren't counted.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var CFG = window.LOCKEDIN || {};
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var params = new URLSearchParams(location.search);
+
+    // Personalise with the applicant's first name (kept in this tab only)
+    var first = "";
+    try { first = sessionStorage.getItem("lockedin.firstName") || ""; } catch (e) {}
+    var waitlist = params.get("waitlist") === "1";
+    if (waitlist) {
+      document.getElementById("eyebrow").textContent = "You're on the waitlist";
+      document.getElementById("lead").textContent = (first ? first + ", all" : "All") +
+        " five spots are taken, so you're on the waitlist. Some people will drop out. When they do, I look here first.";
+    } else if (first) {
+      document.getElementById("lead").innerHTML = "<b></b>, your application is in. I read every single one myself, not a bot, not a team. If you're one of the five, you'll hear from me.";
+      document.querySelector("#lead b").textContent = first;
+    }
+
+    // Split the title into letters for the reveal
+    var title = document.getElementById("title");
+    var text = title.textContent.trim();
+    title.innerHTML = "";
+    var i = 0;
+    text.split("").forEach(function (ch) {
+      var wrap = ch === "." ? document.createElement("span") : null;
+      var l = document.createElement("span");
+      l.className = "l";
+      l.textContent = ch === " " ? " " : ch;
+      l.style.animationDelay = (0.9 + i * 0.06) + "s" + (ch === "." ? ", 2.2s" : "");
+      i++;
+      if (wrap) { wrap.className = "ty-dot"; wrap.appendChild(l); title.appendChild(wrap); }
+      else title.appendChild(l);
+    });
+
+    // Social links
+    var ig = (CFG.socials || {}).instagram || {};
+    var yt = (CFG.socials || {}).youtube || {};
+    if (ig.url) document.getElementById("igBtn").href = ig.url;
+    if (yt.url) document.getElementById("ytBtn").href = yt.url;
+    if (ig.handle) document.querySelectorAll(".ig-handle").forEach(function (e) { e.textContent = ig.handle; });
+
+    // Countdown to Day 1, or the live day once it has started
+    var start = new Date(CFG.startDate || "2026-12-03T00:00:00+05:30").getTime();
+    var TOTAL = CFG.totalDays || 200, DAY = 86400000;
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    function tick() {
+      var now = Date.now(), diff, label = document.querySelector(".cd-label");
+      if (now < start) {
+        diff = start - now;
+        document.getElementById("d").textContent = pad(Math.floor(diff / DAY));
+      } else {
+        var day = Math.min(TOTAL, Math.floor((now - start) / DAY) + 1);
+        label.textContent = "Day " + day + " of " + TOTAL + " · time left today";
+        document.getElementById("d").textContent = String(day).padStart(3, "0");
+        document.getElementById("dl").textContent = "day";
+        diff = start + day * DAY - now;
+      }
+      diff = diff % DAY;
+      document.getElementById("h").textContent = pad(Math.floor(diff / 3600000));
+      document.getElementById("m").textContent = pad(Math.floor(diff % 3600000 / 60000));
+      document.getElementById("s").textContent = pad(Math.floor(diff % 60000 / 1000));
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Rising embers
+    var c = document.getElementById("embers"), g = c.getContext("2d"), pts = [], W, H;
+    function size() { var r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; c.style.width = W + "px"; c.style.height = H + "px"; g.setTransform(r, 0, 0, r, 0, 0); }
+    size(); addEventListener("resize", size);
+    var N = W < 700 ? 40 : 90;
+    for (var k = 0; k < N; k++) pts.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, v: Math.random() * .5 + .15, a: Math.random() });
+    function frame() {
+      g.clearRect(0, 0, W, H);
+      pts.forEach(function (p) {
+        if (!reduce) { p.y -= p.v; p.x += Math.sin((p.y + p.a * 100) / 60) * .2; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } }
+        g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        g.fillStyle = "rgba(255," + (110 + Math.round(p.a * 60)) + ",60," + (.35 + p.a * .5) + ")";
+        g.shadowColor = "rgba(255,77,26,.9)"; g.shadowBlur = 8; g.fill();
+      });
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+  </script>
+</body>
+</html>
