@@ -63,7 +63,6 @@ Get an access key at web3forms.com, then set `provider: "web3forms", endpoint: "
 
 ### How applicants are filtered
 - Applicants must be 18 or older.
-- Long-form answers have minimum lengths: "Why now?" needs 80+ characters.
 - All four commitment boxes must be ticked.
 - To submit, the applicant must type the pledge **I AM LOCKED IN**.
 - A hidden **Lock Score (0–100)** is computed from training days, food tracking, daily check-ins, willingness to be featured, self-rated commitment, depth of written answers, sleep and equipment. Each application is tagged with a tier: `PRIORITY` (80+), `CONSIDER` (60–79) or `LOW`.
