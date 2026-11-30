@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockedIn — 200 Days. Fat to Stage Ready.</title>
+  <meta name="description" content="LockedIn: a 200-day public transformation from fat to fit to stage-ready. Daily reels, the full journey, and 5 free coaching spots for people serious enough to earn them." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta property="og:title" content="LockedIn — 200 Days. Fat to Stage Ready." />
+  <meta property="og:description" content="One man. 200 days. No days off from the mission. Follow the journey and apply for 1 of 5 free coaching spots." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "./assets/vendor/three/three.module.min.js" } }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__lock">
+      <svg viewBox="0 0 64 80" width="64" height="80">
+        <path class="loader__shackle" d="M16 36 V22 a16 16 0 0 1 32 0 V36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <rect x="6" y="34" width="52" height="42" rx="8" fill="currentColor"/>
+        <circle cx="32" cy="52" r="5" fill="#0a0a0b"/><rect x="30" y="54" width="4" height="10" rx="2" fill="#0a0a0b"/>
+      </svg>
+    </div>
+    <div class="loader__text"><span>LOCKING IN</span><span class="loader__pct" id="loaderPct">0</span></div>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="LockedIn home">
+      <svg class="brand__icon" viewBox="0 0 24 28" width="20" height="24" aria-hidden="true">
+        <path d="M6 12 V8 a6 6 0 0 1 12 0 V12" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <rect x="2" y="11" width="20" height="16" rx="3" fill="currentColor"/>
+      </svg>
+      <span>LOCKED<b>IN</b></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#mission">Mission</a>
+      <a href="#arc">The Arc</a>
+      <a href="#log">The Log</a>
+      <a href="#content">Content</a>
+      <a href="#socials">Follow</a>
+    </nav>
+    <a href="#apply" class="btn btn--sm btn--ember nav__cta"><span class="dot"></span><span id="navSpots">5 spots</span> · Apply</a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <p class="eyebrow reveal-up"><span class="pill">A 200-day public transformation</span> <span class="mono" id="heroDate">Starts 01 · 12 · 2026</span></p>
+        <h1 class="hero__title" aria-label="Locked In">
+          <span class="line"><span class="word">LOCKED</span></span>
+          <span class="line"><span class="word word--outline">IN</span><span class="hero__200 mono">/200</span></span>
+        </h1>
+        <p class="hero__sub reveal-up">Fat <i>→</i> Fit <i>→</i> <b>Stage Ready.</b><br/>Ten years under the bar. Two hundred days to prove it — on camera, every single day.</p>
+
+        <div class="hero__counter reveal-up" id="counter">
+          <div class="counter__label mono" id="counterLabel">Day 1 begins in</div>
+          <div class="counter__digits" id="counterDigits">
+            <div><b id="cdD">00</b><span>days</span></div>
+            <div><b id="cdH">00</b><span>hrs</span></div>
+            <div><b id="cdM">00</b><span>min</span></div>
+            <div><b id="cdS">00</b><span>sec</span></div>
+          </div>
+        </div>
+
+        <div class="hero__ctas reveal-up">
+          <a href="#apply" class="btn btn--ember btn--lg magnetic">Apply for 1 of 5 spots <span class="arrow">→</span></a>
+          <a href="#socials" class="btn btn--ghost btn--lg magnetic">Follow the journey</a>
+        </div>
+      </div>
+      <div class="hero__scroll mono"><span></span>Scroll to lock in</div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>NO ZERO DAYS</span><i>✦</i><span>200 DAYS</span><i>✦</i><span>FAT → FIT → STAGE</span><i>✦</i><span>DISCIPLINE &gt; MOTIVATION</span><i>✦</i><span>LOCKED IN</span><i>✦</i>
+        <span>NO ZERO DAYS</span><i>✦</i><span>200 DAYS</span><i>✦</i><span>FAT → FIT → STAGE</span><i>✦</i><span>DISCIPLINE &gt; MOTIVATION</span><i>✦</i><span>LOCKED IN</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ MISSION / MANIFESTO ============ -->
+    <section class="section mission" id="mission">
+      <div class="container">
+        <p class="kicker mono">01 — The Mission</p>
+        <p class="manifesto" id="manifesto">Ten years under the bar. I know exactly what to do. I let the discipline slip, and the body followed. For the next two hundred days I stop knowing and start doing — in public, with nowhere to hide. Not a comeback. A lock-in. Fat to fit, then all the way to the stage.</p>
+
+        <div class="stats" id="stats">
+          <div class="stat">
+            <span class="stat__k mono">Current day</span>
+            <span class="stat__v"><b id="statDay">0</b><small>/200</small></span>
+          </div>
+          <div class="stat">
+            <span class="stat__k mono">Start weight</span>
+            <span class="stat__v" id="statStartW">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__k mono">Current weight</span>
+            <span class="stat__v" id="statCurW">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__k mono">Body fat</span>
+            <span class="stat__v" id="statBF">—</span>
+          </div>
+          <div class="stat stat--wide">
+            <span class="stat__k mono">Progress to stage</span>
+            <div class="bar"><div class="bar__fill" id="statBar"></div></div>
+            <span class="stat__foot mono" id="statBarText">Day 1 reveal on 01.12</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE ARC (phases) ============ -->
+    <section class="section arc" id="arc">
+      <div class="container arc__head">
+        <p class="kicker mono">02 — The Arc</p>
+        <h2 class="h2">Four phases.<br/><span class="muted">One direction.</span></h2>
+      </div>
+      <div class="arc__pin" id="arcPin">
+        <div class="arc__track" id="arcTrack">
+          <article class="phase" data-phase="1">
+            <span class="phase__num">01</span>
+            <span class="phase__days mono">Days 001 — 030</span>
+            <h3>RESET</h3>
+            <p>Strip it back. Sleep, steps, protein, structure. Build the routine that makes the next 170 days automatic. The fat starts moving.</p>
+            <ul class="mono"><li>Daily step floor</li><li>Calorie & protein targets</li><li>Phone-free mornings</li></ul>
+          </article>
+          <article class="phase" data-phase="2">
+            <span class="phase__num">02</span>
+            <span class="phase__days mono">Days 031 — 100</span>
+            <h3>BURN</h3>
+            <p>The long cut. Heavy training to keep every gram of muscle, a controlled deficit to drop the fat. The boring middle where most people quit.</p>
+            <ul class="mono"><li>Progressive overload, always</li><li>Weekly check-ins, public</li><li>Refeeds by data, not mood</li></ul>
+          </article>
+          <article class="phase" data-phase="3">
+            <span class="phase__num">03</span>
+            <span class="phase__days mono">Days 101 — 160</span>
+            <h3>FORGE</h3>
+            <p>Lean enough to see the work. Now we sharpen it — density, detail, conditioning. Posing practice starts. The mirror becomes a measuring tool.</p>
+            <ul class="mono"><li>Weak-point specialisation</li><li>Daily posing drills</li><li>Conditioning blocks</li></ul>
+          </article>
+          <article class="phase" data-phase="4">
+            <span class="phase__num">04</span>
+            <span class="phase__days mono">Days 161 — 200</span>
+            <h3>PEAK</h3>
+            <p>Stage ready. Final fat loss, peak week, every detail dialled in. Day 200 isn't the finish line — it's the reveal of who I became.</p>
+            <ul class="mono"><li>Peak-week protocol</li><li>Full posing routine</li><li>The Day 200 reveal</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BODY + MIND ============ -->
+    <section class="section mind" id="mind">
+      <div class="container">
+        <p class="kicker mono">03 — Not just the body</p>
+        <h2 class="h2">Transform the body.<br/><span class="ember">Rebuild the mind.</span></h2>
+        <p class="lead">A six-pack built on a chaotic mind falls apart. LockedIn runs on two tracks, every day, no exceptions.</p>
+
+        <div class="tracks">
+          <div class="track tilt">
+            <div class="track__head"><span class="mono">TRACK A</span><h3>BODY</h3></div>
+            <ul>
+              <li><b>Train</b><span>Every planned session. Logged. Progressed.</span></li>
+              <li><b>Fuel</b><span>Weighed food, hit protein, no "cheat days" — planned refeeds only.</span></li>
+              <li><b>Move</b><span>10,000+ steps. Rain, travel or Diwali.</span></li>
+              <li><b>Recover</b><span>7+ hours sleep. Recovery is training.</span></li>
+            </ul>
+          </div>
+          <div class="track track--mind tilt">
+            <div class="track__head"><span class="mono">TRACK B</span><h3>MIND</h3></div>
+            <ul>
+              <li><b>Discipline</b><span>Keep promises to yourself before anyone else.</span></li>
+              <li><b>Clarity</b><span>Journal daily. Read daily. Less scroll, more signal.</span></li>
+              <li><b>Stillness</b><span>Ten minutes of silence. Breath, not noise.</span></li>
+              <li><b>Identity</b><span>Stop "trying to get fit". Become someone who is.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE CODE ============ -->
+    <section class="section code" id="code">
+      <div class="container">
+        <p class="kicker mono">04 — The Code</p>
+        <h2 class="h2">Seven rules.<br/><span class="muted">Zero exceptions.</span></h2>
+        <ol class="rules">
+          <li><span class="mono">I</span><p><b>No zero days.</b> Something moves forward every day.</p></li>
+          <li><span class="mono">II</span><p><b>Show up on camera.</b> Good day or bad, the reel goes out.</p></li>
+          <li><span class="mono">III</span><p><b>Track everything.</b> What gets measured gets changed.</p></li>
+          <li><span class="mono">IV</span><p><b>No excuses, only adjustments.</b> Travel, work, festivals — adapt, don't abandon.</p></li>
+          <li><span class="mono">V</span><p><b>Discipline over motivation.</b> Motivation is a guest. Discipline lives here.</p></li>
+          <li><span class="mono">VI</span><p><b>Truth over hype.</b> Real numbers, real food, no shortcuts sold.</p></li>
+          <li><span class="mono">VII</span><p><b>Finish.</b> Two hundred means two hundred.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ THE LOG (200 grid) ============ -->
+    <section class="section log" id="log">
+      <div class="container">
+        <div class="log__head">
+          <div>
+            <p class="kicker mono">05 — The Log</p>
+            <h2 class="h2">200 days.<br/><span class="muted">Every one on record.</span></h2>
+          </div>
+          <div class="log__legend mono">
+            <span><i class="sq sq--done"></i>Locked</span>
+            <span><i class="sq sq--today"></i>Today</span>
+            <span><i class="sq"></i>Ahead</span>
+          </div>
+        </div>
+        <div class="grid200" id="grid200" role="list" aria-label="200 day log"></div>
+        <div class="log__detail" id="logDetail" aria-live="polite">
+          <span class="mono log__detail-day" id="logDetailDay">DAY —</span>
+          <p id="logDetailText">Tap any locked day to see what happened. Day 1 drops 01 · 12 · 2026.</p>
+          <a id="logDetailLink" class="btn btn--sm btn--ghost" href="#" target="_blank" rel="noopener" hidden>Watch the reel →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTENT ============ -->
+    <section class="section content" id="content">
+      <div class="container">
+        <p class="kicker mono">06 — The Content</p>
+        <h2 class="h2">One reel. Every day.<br/><span class="muted">Zero fluff.</span></h2>
+        <p class="lead">Everything I learned in a decade of lifting, delivered daily. Built for Indian bodies, Indian kitchens and Indian schedules.</p>
+
+        <div class="pillars">
+          <article class="pillar tilt"><span class="pillar__i">01</span><h3>Guidance</h3><p>Exactly what to do, in what order. No guesswork.</p></article>
+          <article class="pillar tilt"><span class="pillar__i">02</span><h3>Myth Busting</h3><p>Ghee, rice, roti after 8pm, spot reduction. Science vs. uncle advice.</p></article>
+          <article class="pillar tilt"><span class="pillar__i">03</span><h3>Day In My Life</h3><p>Unfiltered. The 5am alarm, the meals, the bad days too.</p></article>
+          <article class="pillar tilt"><span class="pillar__i">04</span><h3>Exercise Tips</h3><p>Form fixes, smarter splits, and lifts that actually build.</p></article>
+          <article class="pillar tilt"><span class="pillar__i">05</span><h3>Diet Tips</h3><p>High-protein desi food. Veg, egg and non-veg. No boring chicken-rice.</p></article>
+          <article class="pillar tilt"><span class="pillar__i">06</span><h3>Fat Loss</h3><p>Deficits, steps, plateaus. How fat really leaves the body.</p></article>
+          <article class="pillar tilt"><span class="pillar__i">07</span><h3>Mindset</h3><p>Discipline, identity, consistency. The part nobody films.</p></article>
+          <article class="pillar pillar--cta tilt"><span class="pillar__i">→</span><h3>Don't miss a day</h3><p>New reel daily on Instagram.</p><a href="#socials" class="stretched" aria-label="Go to socials"></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOCIALS ============ -->
+    <section class="section socials" id="socials">
+      <div class="container">
+        <p class="kicker mono">07 — Follow the journey</p>
+        <h2 class="h2">Watch it happen.<br/><span class="ember">Live.</span></h2>
+        <div class="social-cards">
+          <a class="social social--ig tilt" id="igCard" href="#" target="_blank" rel="noopener">
+            <div class="social__top">
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+              <span class="mono">Instagram</span>
+            </div>
+            <h3 id="igHandle">@lockedin</h3>
+            <p id="igCadence">1 reel. Every single day.</p>
+            <span class="social__go">Follow →</span>
+          </a>
+          <a class="social social--yt tilt" id="ytCard" href="#" target="_blank" rel="noopener">
+            <div class="social__top">
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9 L15.5 12 L10 15 Z" fill="currentColor"/></svg>
+              <span class="mono">YouTube</span>
+            </div>
+            <h3 id="ytHandle">LockedIn</h3>
+            <p id="ytCadence">Long-form breakdowns.</p>
+            <span class="social__go">Subscribe →</span>
+          </a>
+        </div>
+        <p class="tag mono">Use <b>#LockedIn200</b> if you're running it with me.</p>
+      </div>
+    </section>
+
+    <!-- ============ APPLY: THE 5 ============ -->
+    <section class="section apply" id="apply">
+      <div class="container apply__wrap">
+        <div class="apply__intro">
+          <p class="kicker mono">08 — The Five</p>
+          <h2 class="h2">Five people.<br/><span class="ember">Free.</span><br/><span class="muted">Earned, not given.</span></h2>
+          <p class="lead">On Day 1, I'm opening five free coaching spots to run these 200 days alongside me — personal training plan, diet structure and direct accountability. This is a privilege, not a giveaway. The application is designed to filter out anyone who isn't ready.</p>
+          <div class="spots" id="spots" aria-label="Spots remaining"></div>
+          <ul class="apply__rules mono">
+            <li>→ 18+ only. Honest answers only.</li>
+            <li>→ You commit to the full 200 days.</li>
+            <li>→ Daily check-ins. Miss 3, you're out.</li>
+            <li>→ Shortlist contacted personally on Instagram.</li>
+          </ul>
+        </div>
+
+        <div class="apply__card" id="applyCard">
+          <div class="form-progress"><div class="form-progress__fill" id="formProgress"></div></div>
+          <div class="form-steps mono" id="formSteps">
+            <span class="is-active">01 You</span><span>02 Standing</span><span>03 Goals</span><span>04 Commitment</span><span>05 Pledge</span>
+          </div>
+
+          <form id="applyForm" novalidate>
+            <!-- STEP 1 -->
+            <fieldset class="step is-active" data-step="1">
+              <legend>Who are you?</legend>
+              <div class="row">
+                <label class="field"><span>Full name</span><input name="name" required autocomplete="name" /></label>
+                <label class="field field--sm"><span>Age</span><input name="age" type="number" min="13" max="80" required inputmode="numeric" /></label>
+              </div>
+              <div class="row">
+                <label class="field"><span>Gender</span>
+                  <select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
+                </label>
+                <label class="field"><span>City</span><input name="city" required autocomplete="address-level2" /></label>
+              </div>
+              <div class="row">
+                <label class="field"><span>Instagram handle</span><input name="instagram" required placeholder="@yourhandle" /></label>
+                <label class="field"><span>WhatsApp number</span><input name="phone" type="tel" required placeholder="+91" autocomplete="tel" /></label>
+              </div>
+              <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+            </fieldset>
+
+            <!-- STEP 2 -->
+            <fieldset class="step" data-step="2">
+              <legend>Where are you right now?</legend>
+              <div class="row">
+                <label class="field"><span>Height (cm)</span><input name="heightCm" type="number" min="120" max="230" required inputmode="numeric" /></label>
+                <label class="field"><span>Weight (kg)</span><input name="weightKg" type="number" min="30" max="250" step="0.1" required inputmode="decimal" /></label>
+              </div>
+              <div class="field"><span>Training experience</span>
+                <div class="chips" data-name="experience">
+                  <label><input type="radio" name="experience" value="none" required /><span>Never trained</span></label>
+                  <label><input type="radio" name="experience" value="beginner" /><span>&lt; 1 year</span></label>
+                  <label><input type="radio" name="experience" value="intermediate" /><span>1–3 years</span></label>
+                  <label><input type="radio" name="experience" value="advanced" /><span>3+ years</span></label>
+                </div>
+              </div>
+              <div class="field"><span>Current activity</span>
+                <div class="chips">
+                  <label><input type="radio" name="activity" value="sedentary" required /><span>Mostly sitting</span></label>
+                  <label><input type="radio" name="activity" value="light" /><span>Some walking</span></label>
+                  <label><input type="radio" name="activity" value="active" /><span>Train 1–3×/wk</span></label>
+                  <label><input type="radio" name="activity" value="very" /><span>Train 4+×/wk</span></label>
+                </div>
+              </div>
+              <div class="field"><span>Diet</span>
+                <div class="chips">
+                  <label><input type="radio" name="diet" value="veg" required /><span>Vegetarian</span></label>
+                  <label><input type="radio" name="diet" value="egg" /><span>Eggetarian</span></label>
+                  <label><input type="radio" name="diet" value="nonveg" /><span>Non-veg</span></label>
+                  <label><input type="radio" name="diet" value="vegan" /><span>Vegan</span></label>
+                </div>
+              </div>
+              <div class="row">
+                <label class="field"><span>Gym access?</span>
+                  <select name="gym" required><option value="">Select</option><option value="gym">Yes, a gym</option><option value="home">Home equipment</option><option value="none">No equipment</option></select>
+                </label>
+                <label class="field"><span>Avg. sleep / night</span>
+                  <select name="sleep" required><option value="">Select</option><option value="lt5">&lt; 5 hrs</option><option value="5to6">5–6 hrs</option><option value="6to7">6–7 hrs</option><option value="7plus">7+ hrs</option></select>
+                </label>
+              </div>
+              <label class="field"><span>Injuries / medical conditions <em>(write "none" if none)</em></span><input name="medical" required /></label>
+            </fieldset>
+
+            <!-- STEP 3 -->
+            <fieldset class="step" data-step="3">
+              <legend>What do you want — and why now?</legend>
+              <div class="field"><span>Primary goal</span>
+                <div class="chips">
+                  <label><input type="radio" name="goal" value="fatloss" required /><span>Lose fat</span></label>
+                  <label><input type="radio" name="goal" value="muscle" /><span>Build muscle</span></label>
+                  <label><input type="radio" name="goal" value="recomp" /><span>Both (recomp)</span></label>
+                  <label><input type="radio" name="goal" value="health" /><span>Health & energy</span></label>
+                </div>
+              </div>
+              <label class="field"><span>Why now? What changed? <em>(min. 80 characters — be real)</em></span>
+                <textarea name="why" rows="4" required minlength="80" data-count></textarea><small class="count mono">0 / 80</small>
+              </label>
+              <label class="field"><span>What has stopped you before?</span>
+                <textarea name="pastBlockers" rows="3" required minlength="30" data-count></textarea><small class="count mono">0 / 30</small>
+              </label>
+              <label class="field"><span>Where will you be on Day 200 if you do this right?</span>
+                <textarea name="day200" rows="3" required minlength="30" data-count></textarea><small class="count mono">0 / 30</small>
+              </label>
+            </fieldset>
+
+            <!-- STEP 4 -->
+            <fieldset class="step" data-step="4">
+              <legend>How serious are you?</legend>
+              <div class="field"><span>Days per week you can train</span>
+                <div class="chips">
+                  <label><input type="radio" name="trainDays" value="2" required /><span>2 or less</span></label>
+                  <label><input type="radio" name="trainDays" value="3" /><span>3</span></label>
+                  <label><input type="radio" name="trainDays" value="4" /><span>4</span></label>
+                  <label><input type="radio" name="trainDays" value="5" /><span>5</span></label>
+                  <label><input type="radio" name="trainDays" value="6" /><span>6+</span></label>
+                </div>
+              </div>
+              <div class="field"><span>Will you track your food daily?</span>
+                <div class="chips">
+                  <label><input type="radio" name="trackFood" value="yes" required /><span>Yes, every meal</span></label>
+                  <label><input type="radio" name="trackFood" value="mostly" /><span>Mostly</span></label>
+                  <label><input type="radio" name="trackFood" value="no" /><span>Probably not</span></label>
+                </div>
+              </div>
+              <div class="field"><span>Daily check-in (photo + weight + notes)?</span>
+                <div class="chips">
+                  <label><input type="radio" name="checkins" value="yes" required /><span>Every day</span></label>
+                  <label><input type="radio" name="checkins" value="weekly" /><span>Weekly is better</span></label>
+                  <label><input type="radio" name="checkins" value="no" /><span>No</span></label>
+                </div>
+              </div>
+              <div class="field"><span>OK being featured on my page (progress shown)?</span>
+                <div class="chips">
+                  <label><input type="radio" name="featured" value="yes" required /><span>Yes, show it</span></label>
+                  <label><input type="radio" name="featured" value="anon" /><span>Only anonymously</span></label>
+                  <label><input type="radio" name="featured" value="no" /><span>No</span></label>
+                </div>
+              </div>
+              <label class="field range"><span>Commitment level, honestly: <b class="mono" id="commitVal">7</b>/10</span>
+                <input type="range" name="commitment" min="1" max="10" value="7" id="commitRange" />
+              </label>
+              <label class="field"><span>What will you give up for 200 days to make this work?</span>
+                <textarea name="sacrifice" rows="3" required minlength="20" data-count></textarea><small class="count mono">0 / 20</small>
+              </label>
+            </fieldset>
+
+            <!-- STEP 5 -->
+            <fieldset class="step" data-step="5">
+              <legend>The pledge.</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="agree200" required /><span>I commit to all 200 days, including the boring middle.</span></label>
+                <label class="check"><input type="checkbox" name="agreeCheckins" required /><span>I understand missing 3 check-ins means I lose my spot to someone who wants it.</span></label>
+                <label class="check"><input type="checkbox" name="agreeHonest" required /><span>Everything in this application is true.</span></label>
+                <label class="check"><input type="checkbox" name="agreeMedical" required /><span>I'm cleared to exercise, or will consult a doctor before starting.</span></label>
+              </div>
+              <label class="field pledge"><span>Type <b class="mono">I AM LOCKED IN</b> to submit</span>
+                <input name="pledge" required autocomplete="off" spellcheck="false" placeholder="I AM LOCKED IN" />
+              </label>
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn--ghost" id="prevBtn" disabled>← Back</button>
+              <button type="button" class="btn btn--ember" id="nextBtn">Next →</button>
+              <button type="submit" class="btn btn--ember" id="submitBtn" hidden>Lock in my application 🔒</button>
+            </div>
+          </form>
+
+          <div class="form-done" id="formDone" hidden>
+            <div class="form-done__lock">
+              <svg viewBox="0 0 64 80" width="72" height="90" aria-hidden="true">
+                <path class="done-shackle" d="M16 36 V22 a16 16 0 0 1 32 0 V36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                <rect x="6" y="34" width="52" height="42" rx="8" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Application locked in.</h3>
+            <p id="doneText">Every application is read personally. The five are contacted on Instagram. If you're not picked — follow along anyway. The content is free for everyone.</p>
+            <a id="doneMailto" class="btn btn--ember" href="#" hidden>Send my application →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container container--narrow">
+        <p class="kicker mono">09 — Questions</p>
+        <h2 class="h2">Straight answers.</h2>
+        <details><summary>Is the coaching really free?</summary><p>Yes. Five spots, zero cost. In return: total commitment, daily check-ins and honest effort. That's the price.</p></details>
+        <details><summary>How are the five chosen?</summary><p>Seriousness first, starting point second. I read every application personally. Commitment, honesty and the "why" matter more than how fit you are today.</p></details>
+        <details><summary>I'm a complete beginner. Can I apply?</summary><p>Absolutely. Some of the best transformations come from people starting at zero. What matters is whether you'll show up for 200 days.</p></details>
+        <details><summary>I'm vegetarian. Will the diet work?</summary><p>Yes. Everything is built around real Indian food — dal, paneer, curd, soya, eggs if you eat them. You don't need to live on chicken and broccoli.</p></details>
+        <details><summary>What if I'm not selected?</summary><p>Follow along. Every day there's a free reel with the exact guidance, diet tips and training I'm using. Run your own LockedIn with <b>#LockedIn200</b>.</p></details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__line mono">Day 1 · 01.12.2026 &nbsp;→&nbsp; Day 200 · 18.06.2027</p>
+      <h2 class="footer__brand">LOCKED<span>IN</span></h2>
+      <div class="footer__row">
+        <span class="mono">© <span id="year">2026</span> LockedIn. Built for the 200.</span>
+        <span class="footer__social">
+          <a id="igFoot" href="#" target="_blank" rel="noopener">Instagram</a>
+          <a id="ytFoot" href="#" target="_blank" rel="noopener">YouTube</a>
+          <a href="#apply">Apply</a>
+        </span>
+      </div>
+      <p class="footer__note mono">Content is for education, not medical advice. Consult a doctor before starting any training or diet program.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script type="module" src="assets/js/scene.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/apply.js"></script>
+</body>
+</html>
