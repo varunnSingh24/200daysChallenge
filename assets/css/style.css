@@ -404,3 +404,97 @@ main, .footer { position: relative; z-index: 2; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .manifesto .w { opacity: 1; }
 }
+
+/* ---------- Founding Five: hero callout ---------- */
+.founders {
+  display: inline-flex; align-items: center; gap: 14px; max-width: 600px; margin: 0 0 24px;
+  padding: 12px 16px 12px 14px; border-radius: 16px; border: 1px solid rgba(255,77,26,.45);
+  background: linear-gradient(90deg, rgba(255,77,26,.14), rgba(17,17,19,.6)); backdrop-filter: blur(8px);
+  font-size: 14px; line-height: 1.45; color: #d8d3ca; transition: border-color .3s, background .3s;
+}
+.founders:hover { border-color: var(--ember); background: linear-gradient(90deg, rgba(255,77,26,.22), rgba(17,17,19,.7)); }
+.founders__text b { color: var(--text); }
+.founders__go { color: var(--ember); font-weight: 700; transition: transform .3s var(--ease); }
+.founders:hover .founders__go { transform: translateX(4px); }
+.spots-mini { display: flex; gap: 4px; flex: none; }
+.spots-mini i { width: 14px; color: var(--ember); filter: drop-shadow(0 0 6px rgba(255,77,26,.6)); }
+.spots-mini i.is-taken { color: #3a3a40; filter: none; }
+.spots-mini svg { width: 14px; height: 16px; }
+
+/* ---------- Founding Five: section ---------- */
+.found { background: rgba(10,10,11,.9); }
+.found__head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; }
+.found__head .lead { margin-bottom: 30px; }
+.found__spots { margin: 50px 0 40px; }
+.spots-big { display: flex; gap: 14px; }
+.slot {
+  position: relative; flex: 1; max-width: 200px; aspect-ratio: 0.95; border-radius: 20px;
+  border: 1px solid rgba(255,77,26,.55); background: radial-gradient(circle at 50% 40%, rgba(255,77,26,.18), rgba(255,77,26,.03) 70%);
+  display: grid; place-items: center; color: var(--ember);
+}
+.slot svg { width: 36px; height: 42px; filter: drop-shadow(0 0 14px rgba(255,77,26,.7)); }
+.slot span { position: absolute; top: 12px; left: 14px; font-size: 11px; color: var(--muted); }
+.slot b { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.slot.is-taken { border-color: var(--line); background: var(--bg-2); color: #3a3a40; }
+.slot.is-taken svg { filter: none; }
+.slot.is-taken b { color: var(--muted); }
+.found__count { margin: 18px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+.found__count b { color: var(--ember); }
+
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.perk { padding: 26px 24px; border-radius: 20px; border: 1px solid var(--line); background: rgba(17,17,19,.9); display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: border-color .3s; }
+.perk:hover { border-color: rgba(255,77,26,.5); }
+.perk svg { width: 30px; height: 30px; color: var(--ember); margin-bottom: 18px; }
+.perk h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; text-transform: uppercase; }
+.perk p { margin: 0; font-size: 14px; color: #aaa59c; }
+
+.found__deal { display: grid; grid-template-columns: 1fr 1.5fr; gap: 18px; margin-top: 18px; }
+.deal__price { padding: 28px; border-radius: 20px; background: var(--ember); color: #0b0503; display: flex; flex-direction: column; min-width: 0; }
+.deal__price span { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+.deal__price b { font-family: var(--font-display); font-weight: 400; font-size: 110px; line-height: .95; margin: 8px 0 6px; }
+.deal__price p { margin: 0; font-weight: 600; max-width: 320px; }
+.deal__how { list-style: none; margin: 0; padding: 26px 28px; border-radius: 20px; border: 1px solid var(--line); background: rgba(17,17,19,.9); display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; align-content: center; min-width: 0; }
+.deal__how li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; color: #b9b4ab; font-size: 15px; }
+.deal__how li span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,77,26,.6); color: var(--ember); font-size: 13px; }
+.deal__how li b { color: var(--text); }
+
+.found__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 40px; }
+.found__cta p { margin: 0; font-size: 13px; color: var(--muted); }
+.found__cta b { color: var(--ember); }
+
+/* ---------- Floating apply button ---------- */
+.float-cta {
+  position: fixed; z-index: 60; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border-radius: 999px;
+  background: var(--ember); color: #0b0503; font-weight: 700; font-size: 14px; white-space: nowrap;
+  box-shadow: 0 14px 40px -10px rgba(255,77,26,.8), 0 0 0 1px rgba(0,0,0,.2);
+  transform: translate(-50%, 160%); opacity: 0; pointer-events: none;
+  transition: transform .5s var(--ease), opacity .4s;
+}
+.float-cta.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.float-cta__go { background: #0b0503; color: var(--ember); padding: 8px 14px; border-radius: 999px; }
+.float-cta:hover .float-cta__go { color: var(--text); }
+
+@media (max-width: 1024px) {
+  .perks { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .found__head, .found__deal { grid-template-columns: minmax(0, 1fr); }
+  .found__head { gap: 0; }
+}
+@media (max-width: 560px) {
+  .founders { align-items: flex-start; flex-wrap: wrap; font-size: 13.5px; }
+  .founders__go { display: none; }
+  .spots-big { gap: 8px; }
+  .slot { border-radius: 14px; }
+  .slot svg { width: 24px; height: 28px; }
+  .slot span { top: 7px; left: 8px; font-size: 9px; }
+  .slot b { bottom: 7px; font-size: 8.5px; letter-spacing: .12em; }
+  .perks { grid-template-columns: minmax(0, 1fr); }
+  .deal__how { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .deal__price b { font-size: 84px; }
+}
+.hero__ctas + .hero__counter { margin: 34px 0 0; }
+@media (max-width: 560px) {
+  .nav__cta .nav__sep { display: none; }
+}

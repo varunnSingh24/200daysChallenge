@@ -49,12 +49,13 @@
     </a>
     <nav class="nav__links" id="navLinks">
       <a href="#mission">Mission</a>
+      <a href="#founders">Free Spots</a>
       <a href="#arc">The Arc</a>
       <a href="#log">The Log</a>
       <a href="#content">Content</a>
       <a href="#socials">Follow</a>
     </nav>
-    <a href="#apply" class="btn btn--sm btn--ember nav__cta"><span class="dot"></span><span id="navSpots">5 spots</span> · Apply</a>
+    <a href="#apply" class="btn btn--sm btn--ember nav__cta"><span class="dot"></span><span id="navSpots">5 free spots</span><span class="nav__sep"> · </span>Apply</a>
     <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -70,6 +71,17 @@
         </h1>
         <p class="hero__sub reveal-up">Fat <i>→</i> Fit <i>→</i> <b>Stage Ready.</b><br/>Ten years under the bar. Two hundred days to prove it. On camera, every single day.</p>
 
+        <a href="#founders" class="founders reveal-up">
+          <span class="founders__locks spots-mini" aria-hidden="true"></span>
+          <span class="founders__text"><b><span class="js-spots-left">5</span> free spots open.</b> I'm coaching 5 people for free through all 200 days. They become the founding members of the LockedIn community.</span>
+          <span class="founders__go" aria-hidden="true">→</span>
+        </a>
+
+        <div class="hero__ctas reveal-up">
+          <a href="#apply" class="btn btn--ember btn--lg magnetic">Claim 1 of 5 free spots <span class="arrow">→</span></a>
+          <a href="#socials" class="btn btn--ghost btn--lg magnetic">Follow the journey</a>
+        </div>
+
         <div class="hero__counter reveal-up" id="counter">
           <div class="counter__label mono" id="counterLabel">Day 1 begins in</div>
           <div class="counter__digits" id="counterDigits">
@@ -78,11 +90,6 @@
             <div><b id="cdM">00</b><span>min</span></div>
             <div><b id="cdS">00</b><span>sec</span></div>
           </div>
-        </div>
-
-        <div class="hero__ctas reveal-up">
-          <a href="#apply" class="btn btn--ember btn--lg magnetic">Apply for 1 of 5 spots <span class="arrow">→</span></a>
-          <a href="#socials" class="btn btn--ghost btn--lg magnetic">Follow the journey</a>
         </div>
       </div>
       <div class="hero__scroll mono"><span></span>Scroll to lock in</div>
@@ -128,10 +135,68 @@
       </div>
     </section>
 
+    <!-- ============ THE FOUNDING FIVE ============ -->
+    <section class="section found" id="founders">
+      <div class="container">
+        <p class="kicker mono">02 / The Founding Five</p>
+        <div class="found__head">
+          <h2 class="h2">5 free spots.<br/><span class="ember">One community.</span></h2>
+          <p class="lead">I'm not doing these 200 days alone. I'm choosing 5 people to transform with me, coached by me for free from Day 1 to Day 200. They become the Founding Five: the first members of the LockedIn community.</p>
+        </div>
+
+        <div class="found__spots" aria-label="Free spots">
+          <div class="spots-big"></div>
+          <p class="mono found__count"><b class="js-spots-left">5</b> of 5 spots open · ₹0 · Applications open now</p>
+        </div>
+
+        <div class="perks">
+          <article class="perk tilt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Your own training plan</h3>
+            <p>Built for your body, your equipment and your schedule. Gym or home.</p>
+          </article>
+          <article class="perk tilt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0ZM8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>A desi diet that works</h3>
+            <p>Structured around the food you already eat. Veg, egg or non-veg.</p>
+          </article>
+          <article class="perk tilt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Daily accountability</h3>
+            <p>Check in with me every day. Someone notices when you slip, and pulls you back.</p>
+          </article>
+          <article class="perk tilt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>The founding group</h3>
+            <p>You, the other four and me. A small crew that trains, struggles and wins together.</p>
+          </article>
+        </div>
+
+        <div class="found__deal">
+          <div class="deal__price">
+            <span class="mono">What it costs</span>
+            <b>₹0</b>
+            <p>No fees, no upsell, no catch. The only price is 200 days of showing up.</p>
+          </div>
+          <ol class="deal__how">
+            <li><span class="mono">1</span><div><b>Apply</b> in about 5 minutes.</div></li>
+            <li><span class="mono">2</span><div><b>I read every application</b> myself.</div></li>
+            <li><span class="mono">3</span><div><b>The shortlist gets a DM</b> on Instagram.</div></li>
+            <li><span class="mono">4</span><div><b>The five are announced</b> and we start together.</div></li>
+          </ol>
+        </div>
+
+        <div class="found__cta">
+          <a href="#apply" class="btn btn--ember btn--lg magnetic">Apply for a free spot <span class="arrow">→</span></a>
+          <p class="mono">Not picked? Everyone can still run it with us using <b>#LockedIn200</b>.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ THE ARC (phases) ============ -->
     <section class="section arc" id="arc">
       <div class="container arc__head">
-        <p class="kicker mono">02 / The Arc</p>
+        <p class="kicker mono">03 / The Arc</p>
         <h2 class="h2">Four phases.<br/><span class="muted">One direction.</span></h2>
       </div>
       <div class="arc__pin" id="arcPin">
@@ -171,7 +236,7 @@
     <!-- ============ BODY + MIND ============ -->
     <section class="section mind" id="mind">
       <div class="container">
-        <p class="kicker mono">03 / Not just the body</p>
+        <p class="kicker mono">04 / Not just the body</p>
         <h2 class="h2">Transform the body.<br/><span class="ember">Rebuild the mind.</span></h2>
         <p class="lead">A six-pack built on a chaotic mind falls apart. LockedIn runs on two tracks, every day, no exceptions.</p>
 
@@ -201,7 +266,7 @@
     <!-- ============ THE CODE ============ -->
     <section class="section code" id="code">
       <div class="container">
-        <p class="kicker mono">04 / The Code</p>
+        <p class="kicker mono">05 / The Code</p>
         <h2 class="h2">Seven rules.<br/><span class="muted">Zero exceptions.</span></h2>
         <ol class="rules">
           <li><span class="mono">I</span><p><b>No zero days.</b> Something moves forward every day.</p></li>
@@ -220,7 +285,7 @@
       <div class="container">
         <div class="log__head">
           <div>
-            <p class="kicker mono">05 / The Log</p>
+            <p class="kicker mono">06 / The Log</p>
             <h2 class="h2">200 days.<br/><span class="muted">Every one on record.</span></h2>
           </div>
           <div class="log__legend mono">
@@ -241,7 +306,7 @@
     <!-- ============ CONTENT ============ -->
     <section class="section content" id="content">
       <div class="container">
-        <p class="kicker mono">06 / The Content</p>
+        <p class="kicker mono">07 / The Content</p>
         <h2 class="h2">One reel. Every day.<br/><span class="muted">Zero fluff.</span></h2>
         <p class="lead">Everything I learned in a decade of lifting, delivered daily. Built for Indian bodies, Indian kitchens and Indian schedules.</p>
 
@@ -261,7 +326,7 @@
     <!-- ============ SOCIALS ============ -->
     <section class="section socials" id="socials">
       <div class="container">
-        <p class="kicker mono">07 / Follow the journey</p>
+        <p class="kicker mono">08 / Follow the journey</p>
         <h2 class="h2">Watch it happen.<br/><span class="ember">Live.</span></h2>
         <div class="social-cards">
           <a class="social social--ig tilt" id="igCard" href="#" target="_blank" rel="noopener">
@@ -291,9 +356,9 @@
     <section class="section apply" id="apply">
       <div class="container apply__wrap">
         <div class="apply__intro">
-          <p class="kicker mono">08 / The Five</p>
-          <h2 class="h2">Five people.<br/><span class="ember">Free.</span><br/><span class="muted">Earned, not given.</span></h2>
-          <p class="lead">On Day 1, I'm opening five free coaching spots to run these 200 days alongside me. You get a personal training plan, diet structure and direct accountability. This is a privilege, not a giveaway. The application is designed to filter out anyone who isn't ready.</p>
+          <p class="kicker mono">09 / Apply</p>
+          <h2 class="h2">Claim your spot.<br/><span class="ember">Free.</span><br/><span class="muted">Earned, not given.</span></h2>
+          <p class="lead">Five spots in the Founding Five, free for all 200 days. This is a privilege, not a giveaway, so the application filters out anyone who isn't ready. It takes about 5 minutes.</p>
           <div class="spots" id="spots" aria-label="Spots remaining"></div>
           <ul class="apply__rules mono">
             <li>→ 18+ only. Honest answers only.</li>
@@ -477,8 +542,9 @@
     <!-- ============ FAQ ============ -->
     <section class="section faq" id="faq">
       <div class="container container--narrow">
-        <p class="kicker mono">09 / Questions</p>
+        <p class="kicker mono">10 / Questions</p>
         <h2 class="h2">Straight answers.</h2>
+        <details><summary>What is the LockedIn community?</summary><p>It starts with the Founding Five: five people I coach for free through these 200 days, alongside my own transformation. Everyone else can follow the daily content and run the challenge with us using <b>#LockedIn200</b>. The five are the first members. The community grows from there.</p></details>
         <details><summary>Is the coaching really free?</summary><p>Yes. Five spots, zero cost. In return: total commitment, daily check-ins and honest effort. That's the price.</p></details>
         <details><summary>How are the five chosen?</summary><p>Seriousness first, starting point second. I read every application personally. Commitment, honesty and the "why" matter more than how fit you are today.</p></details>
         <details><summary>I'm a complete beginner. Can I apply?</summary><p>Absolutely. Some of the best transformations come from people starting at zero. What matters is whether you'll show up for 200 days.</p></details>
@@ -488,6 +554,10 @@
     </section>
 
   </main>
+
+  <a href="#apply" class="float-cta" id="floatCta" aria-label="Apply for one of the free spots">
+    <span class="dot"></span><span><b class="js-spots-left">5</b> free spots</span><span class="float-cta__go">Apply →</span>
+  </a>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">

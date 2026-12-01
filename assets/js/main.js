@@ -105,7 +105,7 @@
       navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["mission", "arc", "log", "content", "socials"].forEach((id) => { const el = $("#" + id); if (el) io.observe(el); });
+  ["mission", "founders", "arc", "log", "content", "socials"].forEach((id) => { const el = $("#" + id); if (el) io.observe(el); });
 
   // ---------- Config → DOM ----------
   const ig = (CFG.socials || {}).instagram || {};
@@ -123,9 +123,31 @@
   const spotsTotal = CFG.spotsTotal || 5;
   const spotsLeft = Math.max(0, spotsTotal - (CFG.spotsFilled || 0));
   const lockSvg = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12 V8 a6 6 0 0 1 12 0 V12" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="2" y="11" width="20" height="16" rx="3" fill="currentColor"/></svg>';
+  const taken = (i) => i < spotsTotal - spotsLeft;
   $("#spots").innerHTML = Array.from({ length: spotsTotal }, (_, i) =>
-    `<div class="spot ${i < spotsTotal - spotsLeft ? "is-taken" : ""}" title="${i < spotsTotal - spotsLeft ? "Taken" : "Open"}">${lockSvg}</div>`).join("");
-  $("#navSpots").textContent = spotsLeft > 0 ? `${spotsLeft} spot${spotsLeft === 1 ? "" : "s"}` : "Waitlist";
+    `<div class="spot ${taken(i) ? "is-taken" : ""}" title="${taken(i) ? "Taken" : "Open"}">${lockSvg}</div>`).join("");
+  $$(".spots-mini").forEach((el) => {
+    el.innerHTML = Array.from({ length: spotsTotal }, (_, i) => `<i class="${taken(i) ? "is-taken" : ""}">${lockSvg}</i>`).join("");
+  });
+  $$(".spots-big").forEach((el) => {
+    el.innerHTML = Array.from({ length: spotsTotal }, (_, i) =>
+      `<div class="slot ${taken(i) ? "is-taken" : ""}">${lockSvg}<span class="mono">${String(i + 1).padStart(2, "0")}</span><b class="mono">${taken(i) ? "Taken" : "Open"}</b></div>`).join("");
+  });
+  $$(".js-spots-left").forEach((el) => (el.textContent = spotsLeft));
+  $("#navSpots").textContent = spotsLeft > 0 ? `${spotsLeft} free spot${spotsLeft === 1 ? "" : "s"}` : "Waitlist";
+  if (spotsLeft === 0) {
+    $$(".founders__text b").forEach((el) => (el.textContent = "All 5 spots are taken."));
+    $(".float-cta span:nth-child(2)").textContent = "Join the waitlist";
+  }
+
+  // Floating "free spots" button: shown after the hero, hidden while the form is on screen
+  const floatCta = $("#floatCta");
+  if (floatCta) {
+    let pastHero = false, atApply = false;
+    const upd = () => floatCta.classList.toggle("is-on", pastHero && !atApply);
+    new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe($("#hero"));
+    new IntersectionObserver(([en]) => { atApply = en.isIntersecting; upd(); }, { rootMargin: "0px 0px -20% 0px" }).observe($("#apply"));
+  }
 
   // Stats
   const st = CFG.stats || {};
@@ -309,7 +331,10 @@
     // Tracks, rules, pillars, socials
     reveal(".track", { y: 70, opacity: 0 }, { stagger: 0.15, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".tracks", start: "top 85%" } });
     reveal(".rules li", { x: -40, opacity: 0 }, { stagger: 0.07, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: ".rules", start: "top 85%" } });
-    reveal(".pillar", { y: 60, opacity: 0, rotateX: -20 }, { stagger: 0.06, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pillars", start: "top 85%" } });
+    reveal(".spots-big .slot", { y: 40, opacity: 0, scale: 0.85 }, { stagger: 0.09, duration: 0.9, ease: "back.out(2)", scrollTrigger: { trigger: ".found__spots", start: "top 85%" } });
+    reveal(".perk", { y: 60, opacity: 0 }, { stagger: 0.08, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".perks", start: "top 85%" } });
+    reveal(".found__deal > *", { y: 50, opacity: 0 }, { stagger: 0.12, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".found__deal", start: "top 88%" } });
+    reveal(".pillar",{ y: 60, opacity: 0, rotateX: -20 }, { stagger: 0.06, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pillars", start: "top 85%" } });
     reveal(".social", { y: 70, opacity: 0 }, { stagger: 0.12, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".social-cards", start: "top 85%" } });
     gsap.fromTo(".cell", { scale: 0, opacity: 0 }, {
       scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)", immediateRender: true,
