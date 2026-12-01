@@ -21,6 +21,7 @@ Everything you need to change lives in this file.
 | `coachName`, `shortName` | Your name as it should appear |
 | `socials.instagram.url` / `.handle` | Your real Instagram link and @handle |
 | `socials.youtube.url` / `.handle` | Your YouTube channel link and name |
+| `introVideo` | YouTube link of your "what I'm about to do" video. Empty shows a "Video drops before Day 1" placeholder |
 | `form.*` | Where applications go (see section 3) |
 | `startDate` | Already set to `2026-12-03T00:00:00+05:30` |
 

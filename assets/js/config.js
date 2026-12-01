@@ -30,6 +30,11 @@ window.LOCKEDIN = {
     },
   },
 
+  /* ---------- Intro video (the "what I'm about to do" video) ----------
+     Paste any YouTube link (normal, youtu.be or Shorts). Leave "" to show
+     the "Video drops before Day 1" placeholder. */
+  introVideo: "",
+
   /* ---------- The 5 — free coaching applications ---------- */
   spotsTotal: 5,
   spotsFilled: 0,           // bump this as you accept clients

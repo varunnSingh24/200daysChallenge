@@ -115,6 +115,24 @@
   if (ig.cadence) $("#igCadence").textContent = ig.cadence;
   if (yt.handle) $("#ytHandle").textContent = yt.handle;
   if (yt.cadence) $("#ytCadence").textContent = yt.cadence;
+  // Intro video: placeholder until CFG.introVideo holds a YouTube link
+  (() => {
+    const frame = $("#introFrame"), play = $("#introPlay");
+    if (!frame || !play) return;
+    const m = String(CFG.introVideo || "").match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    if (!m) { play.disabled = true; return; }
+    const id = m[1];
+    frame.classList.add("has-video");
+    $("#introSoon").textContent = "Watch the plan";
+    const thumb = new Image();
+    thumb.alt = ""; thumb.loading = "lazy";
+    thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    frame.prepend(thumb);
+    play.addEventListener("click", () => {
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="What I'm about to do" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    }, { once: true });
+  })();
+
   $("#year").textContent = new Date().getFullYear();
   $("#heroDate").textContent = "Starts " + fmtDate(START);
   $(".footer__line").innerHTML = `Day 1 · ${fmtDate(START).replace(/ · /g, ".")} &nbsp;→&nbsp; Day ${TOTAL} · ${fmtDate(END).replace(/ · /g, ".")}`;
@@ -306,6 +324,7 @@
         gsap.to(o, { v: today, duration: 1.6, ease: "power3.out", onUpdate: () => (el.textContent = Math.round(o.v)) });
       },
     });
+    reveal(".intro > *", { y: 50, opacity: 0 }, { stagger: 0.12, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#intro", start: "top 85%" } });
     reveal(".stat", { y: 40, opacity: 0 }, { stagger: 0.08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#stats", start: "top 85%" } });
 
     // Section headings
