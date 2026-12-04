@@ -13,8 +13,8 @@ window.LOCKEDIN = {
 
   /* ---------- The challenge ---------- */
   // Day 1 starts at midnight India time (IST, UTC+05:30)
-  startDate: "2026-12-03T00:00:00+05:30",
-  totalDays: 200,
+  startDate: "2026-12-10T00:00:00+05:30",
+  totalDays: 180,
 
   /* ---------- Socials (replace with your real links) ---------- */
   socials: {

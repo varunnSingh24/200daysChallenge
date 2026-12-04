@@ -1,10 +1,10 @@
-# LockedIn — 200 Days
+# LockedIn — 180 Days
 
-The official site for **LockedIn**: a 200-day public transformation from fat → fit → stage-ready, starting **3 December 2026**.
+The official site for **LockedIn**: a 180-day public transformation from fat → fit → stage-ready, starting **10 December 2026**.
 
-- **3D hero**: a loaded Olympic barbell. On load, the plates slide on one per phase (25 → 20 → 10 → 5 kg) and the collar clamps shut, which is the "locked in" moment. The 20 kg plate is a 200-day dial with one tick per day that lights up as the days are completed. On scroll, the bar turns to profile and rolls behind the content.
-- **Live countdown / day counter**: counts down to Day 1, then shows "Day X of 200" plus the time left today (India time).
-- **The Log**: a 200-cell grid. Past days light up, today pulses, and clicking a day shows that day's note, weight and reel.
+- **3D hero**: a loaded Olympic barbell. On load, the plates slide on one per phase (25 → 20 → 10 → 5 kg) and the collar clamps shut, which is the "locked in" moment. The 20 kg plate is a 180-day dial with one tick per day that lights up as the days are completed. On scroll, the bar turns to profile and rolls behind the content.
+- **Live countdown / day counter**: counts down to Day 1, then shows "Day X of 180" plus the time left today (India time).
+- **The Log**: a 180-cell grid. Past days light up, today pulses, and clicking a day shows that day's note, weight and reel.
 - **The Five**: a 5-step application for the 5 free coaching spots, with built-in seriousness checks (described below). After applying, people land on a branded "Wait for it." thank-you page (`thank-you.html`).
 - **Content and socials**: the content pillars, the 4-phase arc, the Body + Mind tracks, the 7 rules, and links to Instagram and YouTube.
 
@@ -23,7 +23,7 @@ Everything you need to change lives in this file.
 | `socials.youtube.url` / `.handle` | Your YouTube channel link and name |
 | `introVideo` | YouTube link of your "what I'm about to do" video. Empty shows a "Video drops before Day 1" placeholder |
 | `form.*` | Where applications go (see section 3) |
-| `startDate` | Already set to `2026-12-03T00:00:00+05:30` |
+| `startDate` | Already set to `2026-12-10T00:00:00+05:30` |
 
 ### Photos
 
@@ -109,7 +109,7 @@ Then open http://localhost:8000. Because the site uses ES modules, it has to be 
 index.html              page structure and copy
 assets/css/style.css    all styling (brand tokens at the top)
 assets/js/config.js     ← your settings, stats and daily log
-assets/js/scene.js      Three.js barbell, plate loading and 200-day dial
+assets/js/scene.js      Three.js barbell, plate loading and 180-day dial
 assets/js/main.js       loader, scroll animation, countdown, log grid
 assets/js/apply.js      application form, Lock Score, submission
 assets/vendor/          three.js, GSAP, ScrollTrigger, Lenis

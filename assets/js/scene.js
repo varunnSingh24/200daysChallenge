@@ -2,7 +2,7 @@
    LOCKEDIN — 3D hero scene
    A loaded Olympic barbell. On load the plates slide on one by
    one (one per phase) and the collar clamps shut — the "locked
-   in" moment. The 20 kg plate doubles as a 200-day dial: one
+   in" moment. The 20 kg plate doubles as a 180-day dial: one
    tick per day, lit as the days are completed. On scroll the bar
    turns to profile, centres and rolls behind the content.
    ============================================================ */
@@ -10,12 +10,12 @@ import * as THREE from "three";
 import { RoomEnvironment } from "../vendor/three/addons/RoomEnvironment.js";
 
 const CFG = window.LOCKEDIN || {};
-const TOTAL = CFG.totalDays || 200;
+const TOTAL = CFG.totalDays || 180;
 const EMBER = new THREE.Color("#ff4d1a");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function currentDay() {
-  const start = new Date(CFG.startDate || "2026-12-03T00:00:00+05:30").getTime();
+  const start = new Date(CFG.startDate || "2026-12-10T00:00:00+05:30").getTime();
   const d = Math.floor((Date.now() - start) / 86400000) + 1;
   return Math.max(0, Math.min(TOTAL, d));
 }
@@ -165,7 +165,7 @@ function hubGeometry(T) {
   return new THREE.LatheGeometry(pts, 64);
 }
 
-// The 20 kg plate face: 200-day dial + arc text
+// The 20 kg plate face: 180-day dial + arc text
 const dialCanvas = makeCanvas(1024);
 const dialTex = new THREE.CanvasTexture(dialCanvas);
 dialTex.colorSpace = THREE.SRGBColorSpace;
@@ -192,7 +192,7 @@ function drawDial() {
   c.shadowBlur = 0;
   c.fillStyle = "rgba(243,239,232,0.72)";
   c.font = `600 27px ${FONT_MONO}`;
-  textAround(c, `LOCKED IN ✦ 200 DAYS ✦ ${IG_HANDLE ? IG_HANDLE + " ✦ " : ""}FAT → FIT → STAGE ✦ `, S, S, 0.69 * k);
+  textAround(c, `LOCKED IN ✦ ${TOTAL} DAYS ✦ ${IG_HANDLE ? IG_HANDLE + " ✦ " : ""}FAT → FIT → STAGE ✦ `, S, S, 0.69 * k);
   dialTex.needsUpdate = true;
 }
 

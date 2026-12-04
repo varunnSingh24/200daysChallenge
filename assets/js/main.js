@@ -5,8 +5,8 @@
   "use strict";
 
   const CFG = window.LOCKEDIN || {};
-  const TOTAL = CFG.totalDays || 200;
-  const START = new Date(CFG.startDate || "2026-12-03T00:00:00+05:30");
+  const TOTAL = CFG.totalDays || 180;
+  const START = new Date(CFG.startDate || "2026-12-10T00:00:00+05:30");
   const DAY_MS = 86400000;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGSAP = typeof window.gsap !== "undefined";
@@ -223,7 +223,7 @@
       cd.H.textContent = pad(h); cd.M.textContent = pad(m); cd.S.textContent = pad(s);
     } else {
       counter.classList.add("counter--live");
-      counterLabel.textContent = "200 days. Completed.";
+      counterLabel.textContent = "180 days. Completed.";
       cd.D.textContent = String(TOTAL); cd.D.nextElementSibling.textContent = "days";
       cd.H.textContent = cd.M.textContent = cd.S.textContent = "00";
     }
@@ -238,7 +238,7 @@
     ? `Day 1 reveal on ${fmtDate(START).replace(/ · /g, ".")}`
     : `${progress.toFixed(1)}% complete · ${TOTAL - today} days to stage`;
 
-  // ---------- 200-day grid ----------
+  // ---------- 180-day grid ----------
   const logMap = new Map((CFG.log || []).map((e) => [Number(e.day), e]));
   const grid = $("#grid200");
   const frag = document.createDocumentFragment();
@@ -268,7 +268,7 @@
     const e = logMap.get(i);
     detailDay.textContent = `DAY ${String(i).padStart(3, "0")} · ${date}`;
     if (i > today) {
-      detailText.textContent = i === TOTAL ? "Day 200. The reveal. Stay locked in." : "Not yet. Come back that day.";
+      detailText.textContent = i === TOTAL ? `Day ${TOTAL}. The reveal. Stay locked in.` : "Not yet. Come back that day.";
       detailLink.hidden = true;
       return;
     }

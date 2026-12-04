@@ -213,7 +213,7 @@
       "",
       `WHY NOW: ${d.why}`,
       `PAST BLOCKERS: ${d.pastBlockers}`,
-      `DAY 200: ${d.day200}`,
+      `DAY 180: ${d.day200}`,
       `WILL GIVE UP: ${d.sacrifice}`,
       "",
       `Train days/wk: ${d.trainDays} · Track food: ${d.trackFood} · Daily check-ins: ${d.checkins} · Featured: ${d.featured} · Commitment: ${d.commitment}/10`,

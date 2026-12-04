@@ -100,7 +100,7 @@
             <ol class="steps">
               <li class="is-now"><span class="n">1</span><div><b>I review every application</b><span>Your answers, your commitment, your why. Honesty beats a perfect starting point.</span></div></li>
               <li><span class="n">2</span><div><b>The shortlist gets a DM</b><span>From <strong class="ig-handle">@_varunnsingh24</strong> on Instagram. Follow the page so my message doesn't land in your requests.</span></div></li>
-              <li><span class="n">3</span><div><b>Five get locked in</b><span>The five are announced on my page and start the 200 days alongside me.</span></div></li>
+              <li><span class="n">3</span><div><b>Five get locked in</b><span>The five are announced on my page and start the 180 days alongside me.</span></div></li>
             </ol>
           </section>
 
@@ -170,8 +170,8 @@
     if (ig.handle) document.querySelectorAll(".ig-handle").forEach(function (e) { e.textContent = ig.handle; });
 
     // Countdown to Day 1, or the live day once it has started
-    var start = new Date(CFG.startDate || "2026-12-03T00:00:00+05:30").getTime();
-    var TOTAL = CFG.totalDays || 200, DAY = 86400000;
+    var start = new Date(CFG.startDate || "2026-12-10T00:00:00+05:30").getTime();
+    var TOTAL = CFG.totalDays || 180, DAY = 86400000;
     var pad = function (n) { return String(n).padStart(2, "0"); };
     function tick() {
       var now = Date.now(), diff, label = document.querySelector(".cd-label");

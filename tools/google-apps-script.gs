@@ -91,7 +91,7 @@ function notifyMe_(d) {
   const url = ss_().getUrl();
   const subject = 'LockedIn application: ' + (d.tier || '') + ' ' + (d.lockScore || '') + '/100 · ' + (d.name || 'Unknown');
   const body = [
-    'New application for LockedIn 200.',
+    'New application for LockedIn 180.',
     '',
     'Name: ' + d.name + ' (' + d.age + ', ' + d.city + ')',
     'Instagram: ' + d.instagram + ' · WhatsApp: ' + d.phone,
@@ -128,10 +128,10 @@ function onStatusEdit(e) {
 
   let sent = '';
   if (status === 'Accepted' && SETTINGS.sendAcceptanceEmail && already.indexOf('Accepted') === -1) {
-    MailApp.sendEmail({ to: to, subject: "You're locked in. Welcome to LockedIn 200", body: acceptanceEmail_(get('name'), get('phone')), name: SETTINGS.coachName + ' | LockedIn' });
+    MailApp.sendEmail({ to: to, subject: "You're locked in. Welcome to LockedIn 180", body: acceptanceEmail_(get('name'), get('phone')), name: SETTINGS.coachName + ' | LockedIn' });
     sent = 'Accepted';
   } else if (status === 'Rejected' && SETTINGS.sendRejectionEmail && already.indexOf('Rejected') === -1) {
-    MailApp.sendEmail({ to: to, subject: 'Your LockedIn 200 application', body: rejectionEmail_(get('name')), name: SETTINGS.coachName + ' | LockedIn' });
+    MailApp.sendEmail({ to: to, subject: 'Your LockedIn 180 application', body: rejectionEmail_(get('name')), name: SETTINGS.coachName + ' | LockedIn' });
     sent = 'Rejected';
   }
   if (sent && emailedCell) {
@@ -145,7 +145,7 @@ function acceptanceEmail_(name, phone) {
     '',
     'You applied to be one of the five. You made it.',
     '',
-    "I've picked you to run these 200 days alongside me with free coaching: your training plan, your diet structure and direct accountability from me, every day.",
+    "I've picked you to run these 180 days alongside me with free coaching: your training plan, your diet structure and direct accountability from me, every day.",
     '',
     'Next step: reply to this email with "I AM LOCKED IN" within ' + SETTINGS.confirmWithinHours + ' hours to confirm your spot. If I don\'t hear back by then, the spot goes to the next person on the list.',
     '',
@@ -155,7 +155,7 @@ function acceptanceEmail_(name, phone) {
     '',
     "Let's work.",
     SETTINGS.coachName,
-    'LockedIn 200',
+    'LockedIn 180',
   ].join('\n');
 }
 
@@ -163,14 +163,14 @@ function rejectionEmail_(name) {
   return [
     'Hi ' + firstName_(name) + ',',
     '',
-    'Thank you for applying to LockedIn 200. I read every application myself, and choosing only five was hard.',
+    'Thank you for applying to LockedIn 180. I read every application myself, and choosing only five was hard.',
     '',
     "You weren't picked this time. That isn't the end of it. If one of the five drops out, I'll look at the rest of the list again.",
     '',
-    'Everything I do over the 200 days is shared free, every day, on Instagram: ' + SETTINGS.instagramHandle + '. Run it alongside me and tag #LockedIn200.',
+    'Everything I do over the 180 days is shared free, every day, on Instagram: ' + SETTINGS.instagramHandle + '. Run it alongside me and tag #LockedIn180.',
     '',
     SETTINGS.coachName,
-    'LockedIn 200',
+    'LockedIn 180',
   ].join('\n');
 }
 
