@@ -25,6 +25,14 @@ Everything you need to change lives in this file.
 | `form.*` | Where applications go (see section 3) |
 | `startDate` | Already set to `2026-12-03T00:00:00+05:30` |
 
+### Photos
+
+Site photos live in `assets/img/` as compressed WebP, with location data removed:
+`day1.webp` and `standard.webp` (the drag slider), `then.webp` and `built.webp` (the chapter cards),
+`coach.webp` (the Founding Five badge) and `og.jpg` (the preview shown when the link is shared).
+To swap one, keep the same file name and shape (3:4 portrait, square for the coach badge).
+Don't upload raw phone photos to the repo root: they are large and can carry GPS location.
+
 ## 2. Daily routine: update the log
 
 After you post each day's reel, add one line to `log` in `config.js`:

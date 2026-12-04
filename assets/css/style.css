@@ -517,3 +517,55 @@ main, .footer { position: relative; z-index: 2; }
 @media (max-width: 560px) {
   .nav__cta .nav__sep { display: none; }
 }
+
+/* ============ THE PROOF (photos) ============ */
+.proof { background: linear-gradient(180deg, rgba(10,10,11,.85), rgba(10,10,11,.95)); }
+.proof__head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; }
+.proof__head .lead { margin-bottom: 30px; }
+.proof__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 30px; }
+
+.compare { position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); background: var(--bg-3); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; box-shadow: 0 40px 120px -40px rgba(255,77,26,.35); }
+.compare__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(.9); pointer-events: none; }
+.compare__img--before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(10,10,11,.55), transparent 30%), repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px); }
+.compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--ember); box-shadow: 0 0 18px rgba(255,77,26,.8); z-index: 2; pointer-events: none; }
+.compare__knob { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; background: var(--ember); color: #0b0503; box-shadow: 0 0 0 8px rgba(255,77,26,.18); }
+.compare__knob svg { width: 24px; height: 24px; }
+.compare__tag { position: absolute; top: 16px; z-index: 3; padding: 7px 11px; border-radius: 999px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; background: rgba(10,10,11,.7); border: 1px solid var(--line-2); backdrop-filter: blur(6px); pointer-events: none; }
+.compare__tag--l { left: 16px; }
+.compare__tag--r { right: 16px; color: var(--ember); border-color: rgba(255,77,26,.5); }
+.compare__range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.compare:has(.compare__range:focus-visible) { outline: 2px solid var(--ember); outline-offset: 4px; }
+
+.chapters__k { margin: 0 0 16px; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--ember); }
+.chapters__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.chapter { margin: 0; }
+.ph { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-3); }
+.ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(.9); transform: scale(1.04); transition: filter .6s var(--ease), transform .9s var(--ease); }
+.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,77,26,.0) 30%, rgba(255,77,26,.55)); mix-blend-mode: color; opacity: 1; transition: opacity .6s var(--ease); pointer-events: none; }
+.chapter:hover .ph img { filter: none; transform: scale(1); }
+.chapter:hover .ph::after { opacity: 0; }
+.chapter figcaption { padding: 14px 2px 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.chapter figcaption span { display: block; font-size: 11px; color: var(--ember); letter-spacing: .2em; margin-bottom: 4px; }
+.chapter figcaption b { display: block; color: var(--text); font-size: 16px; margin-bottom: 2px; }
+.chapters__next { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.chapters__next li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.chapters__next li > span { color: var(--ember); font-size: 11px; letter-spacing: .2em; padding-top: 4px; }
+.chapters__next b { color: var(--text); }
+.chapters__next li:last-child b { color: var(--ember); }
+
+/* coach chip (Founding Five) */
+.coach { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 30px; padding: 8px 18px 8px 8px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255,255,255,.03); }
+.coach img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ember); }
+.coach b { display: block; font-size: 15px; }
+.coach span { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .proof__head, .proof__grid { grid-template-columns: minmax(0, 1fr); }
+  .proof__head { gap: 0; }
+  .compare { max-width: 520px; width: 100%; margin: 0 auto; }
+}
+@media (hover: none) {
+  .ph img { filter: grayscale(.35) contrast(1.08); transform: none; }
+  .ph::after { opacity: .5; }
+}

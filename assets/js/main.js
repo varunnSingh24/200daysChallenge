@@ -105,7 +105,7 @@
       navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["mission", "founders", "arc", "log", "content", "socials"].forEach((id) => { const el = $("#" + id); if (el) io.observe(el); });
+  ["mission", "proof", "founders", "arc", "log", "content", "socials"].forEach((id) => { const el = $("#" + id); if (el) io.observe(el); });
 
   // ---------- Config → DOM ----------
   const ig = (CFG.socials || {}).instagram || {};
@@ -115,6 +115,25 @@
   if (ig.cadence) $("#igCadence").textContent = ig.cadence;
   if (yt.handle) $("#ytHandle").textContent = yt.handle;
   if (yt.cadence) $("#ytCadence").textContent = yt.cadence;
+  // Before / after compare slider (Day 1 vs the standard)
+  (() => {
+    const box = $("#compare");
+    if (!box) return;
+    const range = box.querySelector(".compare__range");
+    const set = (p) => {
+      p = Math.min(100, Math.max(0, p));
+      box.style.setProperty("--pos", p + "%");
+      range.value = Math.round(p);
+    };
+    const fromX = (x) => { const r = box.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+    let drag = false;
+    box.addEventListener("pointerdown", (e) => { drag = true; box.dataset.touched = "1"; box.setPointerCapture(e.pointerId); fromX(e.clientX); });
+    box.addEventListener("pointermove", (e) => { if (drag) fromX(e.clientX); });
+    ["pointerup", "pointercancel"].forEach((t) => box.addEventListener(t, () => (drag = false)));
+    range.addEventListener("input", () => { box.dataset.touched = "1"; set(+range.value); });
+    box.__setPos = set;
+  })();
+
   // Intro video: placeholder until CFG.introVideo holds a YouTube link
   (() => {
     const frame = $("#introFrame"), play = $("#introPlay");
@@ -353,6 +372,23 @@
     reveal(".spots-big .slot", { y: 40, opacity: 0, scale: 0.85 }, { stagger: 0.09, duration: 0.9, ease: "back.out(2)", scrollTrigger: { trigger: ".found__spots", start: "top 85%" } });
     reveal(".perk", { y: 60, opacity: 0 }, { stagger: 0.08, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".perks", start: "top 85%" } });
     reveal(".found__deal > *", { y: 50, opacity: 0 }, { stagger: 0.12, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".found__deal", start: "top 88%" } });
+    reveal(".compare", { y: 60, opacity: 0, scale: 0.96 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".proof__grid", start: "top 85%" } });
+    reveal(".chapter, .chapters__next li", { y: 50, opacity: 0 }, { stagger: 0.1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".chapters", start: "top 85%" } });
+    // Hint that the slider drags: sweep once when it comes into view
+    const cmp = $("#compare");
+    if (cmp && cmp.__setPos) {
+      ScrollTrigger.create({
+        trigger: cmp, start: "top 70%", once: true,
+        onEnter: () => {
+          if (cmp.dataset.touched) return;
+          const o = { p: 50 };
+          gsap.timeline({ delay: 0.4 })
+            .to(o, { p: 82, duration: 0.9, ease: "power2.inOut", onUpdate: () => !cmp.dataset.touched && cmp.__setPos(o.p) })
+            .to(o, { p: 22, duration: 1.2, ease: "power2.inOut", onUpdate: () => !cmp.dataset.touched && cmp.__setPos(o.p) })
+            .to(o, { p: 50, duration: 0.9, ease: "power2.inOut", onUpdate: () => !cmp.dataset.touched && cmp.__setPos(o.p) });
+        },
+      });
+    }
     reveal(".pillar",{ y: 60, opacity: 0, rotateX: -20 }, { stagger: 0.06, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pillars", start: "top 85%" } });
     reveal(".social", { y: 70, opacity: 0 }, { stagger: 0.12, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".social-cards", start: "top 85%" } });
     gsap.fromTo(".cell", { scale: 0, opacity: 0 }, {
