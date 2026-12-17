@@ -180,8 +180,15 @@
   // Floating "free spots" button: shown after the hero, hidden while the form is on screen
   const floatCta = $("#floatCta");
   if (floatCta) {
-    let pastHero = false, atApply = false;
-    const upd = () => floatCta.classList.toggle("is-on", pastHero && !atApply);
+    let pastHero = false, atApply = false, atFoundCta = false;
+    // One primary button on screen: hide the floating bar while another primary CTA is visible
+    const upd = () => {
+      const on = pastHero && !atApply && !atFoundCta;
+      floatCta.classList.toggle("is-on", on);
+      document.body.classList.toggle("float-on", on);
+    };
+    const fc = $(".found__cta");
+    if (fc) new IntersectionObserver(([en]) => { atFoundCta = en.isIntersecting; upd(); }).observe(fc);
     new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe($("#hero"));
     new IntersectionObserver(([en]) => { atApply = en.isIntersecting; upd(); }, { rootMargin: "0px 0px -20% 0px" }).observe($("#apply"));
   }

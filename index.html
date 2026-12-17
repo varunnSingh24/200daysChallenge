@@ -52,6 +52,7 @@
       <span>LOCKED<b>IN</b></span>
     </a>
     <nav class="nav__links" id="navLinks">
+      <span class="nav__pill" aria-hidden="true"></span>
       <a href="#mission">Mission</a>
       <a href="#proof">Proof</a>
       <a href="#founders">Free Spots</a>
@@ -60,8 +61,8 @@
       <a href="#content">Content</a>
       <a href="#socials">Follow</a>
     </nav>
-    <a href="#apply" class="btn btn--sm btn--ember nav__cta"><span class="dot"></span><span id="navSpots">5 free spots</span><span class="nav__sep"> · </span>Apply</a>
-    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <a href="#apply" class="btn btn--sm btn--ghost nav__cta"><span class="dot"></span><span id="navSpots">5 free spots</span><span class="nav__sep"> · </span>Apply</a>
+    <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="navLinks"><span class="nav__lines" aria-hidden="true"><i></i><i></i></span><span class="nav__burger-label mono">Menu</span></button>
   </header>
 
   <main id="top">
@@ -164,7 +165,7 @@
         </div>
 
         <div class="proof__grid">
-          <div class="compare" id="compare" style="--pos:50%">
+          <div class="compare skel" id="compare" style="--pos:50%">
             <img class="compare__img" src="assets/img/standard.webp" alt="Varun lean and muscular: the standard he is working back to" width="900" height="1200" loading="lazy" decoding="async" />
             <img class="compare__img compare__img--before" src="assets/img/day1.webp" alt="Varun on Day 1, relaxed, carrying extra fat" width="900" height="1200" loading="lazy" decoding="async" />
             <span class="compare__tag compare__tag--l mono">Day 1 · Today</span>
@@ -176,12 +177,12 @@
           <div class="chapters">
             <p class="chapters__k mono">How I got here</p>
             <div class="chapters__cards">
-              <figure class="chapter">
-                <div class="ph"><img src="assets/img/then.webp" alt="Varun in his heavier years" width="531" height="708" loading="lazy" decoding="async" /></div>
+              <figure class="chapter vtilt">
+                <div class="ph skel"><img src="assets/img/then.webp" alt="Varun in his heavier years" width="531" height="708" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="mono">01</span><b>The heavy years</b>Where it started. Overweight and unsure.</figcaption>
               </figure>
-              <figure class="chapter">
-                <div class="ph"><img src="assets/img/built.webp" alt="Varun flexing in the gym at his fittest" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <figure class="chapter vtilt">
+                <div class="ph skel"><img src="assets/img/built.webp" alt="Varun flexing in the gym at his fittest" width="600" height="800" loading="lazy" decoding="async" /></div>
                 <figcaption><span class="mono">02</span><b>Built it</b>Years of lifting. Proof I know the way.</figcaption>
               </figure>
             </div>
@@ -202,8 +203,8 @@
           <h2 class="h2">5 free spots.<br/><span class="ember">One community.</span></h2>
           <div>
           <p class="lead">I'm not doing these 180 days alone. I'm choosing 5 people to transform with me, coached by me for free from Day 1 to Day 180. They become the Founding Five: the first members of the LockedIn community.</p>
-          <div class="coach">
-            <img src="assets/img/coach.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <div class="coach"><span class="coach__img skel">
+            <img src="assets/img/coach.webp" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
             <div><b>Coached by Varun</b><span class="mono">10 years under the bar</span></div>
           </div>
           </div>
@@ -215,22 +216,22 @@
         </div>
 
         <div class="perks">
-          <article class="perk tilt">
+          <article class="perk tilt vtilt">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <h3>Your own training plan</h3>
             <p>Built for your body, your equipment and your schedule. Gym or home.</p>
           </article>
-          <article class="perk tilt">
+          <article class="perk tilt vtilt">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0ZM8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3>A desi diet that works</h3>
             <p>Structured around the food you already eat. Veg, egg or non-veg.</p>
           </article>
-          <article class="perk tilt">
+          <article class="perk tilt vtilt">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3>Daily accountability</h3>
             <p>Check in with me every day. Someone notices when you slip, and pulls you back.</p>
           </article>
-          <article class="perk tilt">
+          <article class="perk tilt vtilt">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <h3>The founding group</h3>
             <p>You, the other four and me. A small crew that trains, struggles and wins together.</p>
@@ -364,6 +365,18 @@
           <span class="mono log__detail-day" id="logDetailDay">THE LOG</span>
           <p id="logDetailText">Tap any locked day to see what happened. Day 1 drops 03 · 12 · 2026.</p>
           <a id="logDetailLink" class="btn btn--sm btn--ghost" href="#" target="_blank" rel="noopener" hidden>Watch the reel →</a>
+          <button type="button" class="heart" id="cheerBtn" aria-pressed="false" hidden>
+            <svg viewBox="0 0 32 30" aria-hidden="true">
+              <defs><clipPath id="heartClip"><path d="M16 28.5 3.6 16.6A7.6 7.6 0 0 1 16 6.3a7.6 7.6 0 0 1 12.4 10.3Z"/></clipPath></defs>
+              <g clip-path="url(#heartClip)"><rect class="heart__bg" width="32" height="30"/><path class="heart__liquid" d="M-32 16 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0 V40 H-32Z"/></g>
+              <path class="heart__line" d="M16 28.5 3.6 16.6A7.6 7.6 0 0 1 16 6.3a7.6 7.6 0 0 1 12.4 10.3Z" fill="none" stroke-width="1.8"/>
+            </svg>
+            <span class="heart__label" id="cheerLabel">Cheer this day</span>
+          </button>
+        </div>
+        <div class="recent" id="recent" hidden>
+          <span class="recent__k mono">Recently viewed</span>
+          <div class="recent__list" id="recentList"></div>
         </div>
       </div>
     </section>
@@ -431,12 +444,33 @@
             <li>→ Daily check-ins. Miss 3, you're out.</li>
             <li>→ Shortlist contacted personally on Instagram.</li>
           </ul>
+          <div class="price-tag">
+            <span class="mono">Total cost</span>
+            <b>₹0</b>
+            <span>For all 180 days. No fee now, no fee later, nothing to unlock.</span>
+          </div>
+          </div>
         </div>
 
         <div class="apply__card" id="applyCard">
           <div class="form-progress"><div class="form-progress__fill" id="formProgress"></div></div>
+          <p class="form-price mono"><span>Free coaching application</span><b>Total ₹0</b></p>
           <div class="form-steps mono" id="formSteps">
-            <span class="is-active">01 You</span><span>02 Standing</span><span>03 Goals</span><span>04 Commitment</span><span>05 Pledge</span>
+            <i class="form-steps__pill" aria-hidden="true"></i><span class="is-active">01 You</span><span>02 Standing</span><span>03 Goals</span><span>04 Commitment</span><span>05 Pledge</span>
+          </div>
+          <div class="preview" id="preview" aria-live="polite" aria-label="Live preview of your application">
+            <div class="preview__main">
+              <span class="preview__k mono">Live preview</span>
+              <b class="preview__name" id="pvName">Your name</b>
+              <span class="preview__meta" id="pvMeta">Your city · your goal</span>
+              <p class="preview__quote" id="pvQuote" hidden></p>
+            </div>
+            <div class="preview__side">
+              <span class="preview__pct mono" id="pvPct">0%</span>
+              <span class="preview__foot mono" id="pvFoot">complete</span>
+              <span class="preview__step mono" id="pvStep">Step 1 of 5</span>
+            </div>
+            <div class="preview__bar"><i id="pvBar"></i></div>
           </div>
 
           <form id="applyForm" novalidate>
@@ -451,13 +485,14 @@
                 <label class="field"><span>Gender</span>
                   <select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
                 </label>
-                <label class="field"><span>City</span><input name="city" required autocomplete="address-level2" /></label>
+                <label class="field"><span>City</span><input name="city" required autocomplete="address-level2" list="cityList" placeholder="Start typing, e.g. Pune" /></label>
               </div>
               <div class="row">
-                <label class="field"><span>Instagram handle</span><input name="instagram" required placeholder="@yourhandle" /></label>
-                <label class="field"><span>WhatsApp number</span><input name="phone" type="tel" required placeholder="+91" autocomplete="tel" /></label>
+                <label class="field"><span>Instagram handle</span><input name="instagram" required placeholder="@yourhandle" autocapitalize="none" spellcheck="false" /></label>
+                <label class="field"><span>WhatsApp number</span><input name="phone" type="tel" required placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" /></label>
               </div>
-              <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+              <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
+              <datalist id="cityList"></datalist>
             </fieldset>
 
             <!-- STEP 2 -->
@@ -499,7 +534,8 @@
                   <select name="sleep" required><option value="">Select</option><option value="lt5">&lt; 5 hrs</option><option value="5to6">5 to 6 hrs</option><option value="6to7">6 to 7 hrs</option><option value="7plus">7+ hrs</option></select>
                 </label>
               </div>
-              <label class="field"><span>Injuries / medical conditions <em>(write "none" if none)</em></span><input name="medical" required /></label>
+              <label class="field"><span>Injuries / medical conditions</span><input name="medical" required placeholder="e.g. old knee injury" /></label>
+              <div class="quick mono"><button type="button" class="quick__btn" data-fill="medical" data-value="None">I have none</button></div>
             </fieldset>
 
             <!-- STEP 3 -->
@@ -574,18 +610,19 @@
                 <label class="check"><input type="checkbox" name="agreeHonest" required /><span>Everything in this application is true.</span></label>
                 <label class="check"><input type="checkbox" name="agreeMedical" required /><span>I'm cleared to exercise, or will consult a doctor before starting.</span></label>
               </div>
-              <label class="field pledge"><span>Type <b class="mono">I AM LOCKED IN</b> to submit</span>
+              <label class="field pledge"><span>Type <b class="mono">I AM LOCKED IN</b>, then hold the button below</span>
                 <input name="pledge" required autocomplete="off" spellcheck="false" placeholder="I AM LOCKED IN" />
               </label>
               <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             </fieldset>
 
             <p class="form-error" id="formError" role="alert"></p>
+            <p class="hold-hint mono" id="holdHint" hidden>Press and hold the button. Let go early to cancel.</p>
 
             <div class="form-nav">
               <button type="button" class="btn btn--ghost" id="prevBtn" disabled>← Back</button>
-              <button type="button" class="btn btn--ember" id="nextBtn">Next →</button>
-              <button type="submit" class="btn btn--ember" id="submitBtn" hidden>Lock in my application 🔒</button>
+              <button type="button" class="btn btn--ember magnetic" id="nextBtn">Next →</button>
+              <button type="submit" class="btn btn--ember btn--hold" id="submitBtn" hidden><span class="hold__fill" aria-hidden="true"></span><span class="hold__label">Hold to lock in · ₹0</span></button>
             </div>
           </form>
 
@@ -608,7 +645,14 @@
     <section class="section faq" id="faq">
       <div class="container container--narrow">
         <p class="kicker mono">11 / Questions</p>
-        <h2 class="h2">Straight answers.</h2>
+        <div class="faq__head">
+          <h2 class="h2">Straight answers.</h2>
+          <div class="search" id="faqSearch">
+            <button type="button" class="search__btn" id="faqSearchBtn" aria-expanded="false" aria-controls="faqQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+            <input type="search" id="faqQ" class="search__input" placeholder="Try: price, veg, beginner" aria-label="Search the questions" autocomplete="off" />
+          </div>
+        </div>
+        <p class="faq__empty mono" id="faqEmpty" hidden>Nothing matched. <a href="#" id="faqAsk">Ask me on Instagram →</a></p>
         <details><summary>What is the LockedIn community?</summary><p>It starts with the Founding Five: five people I coach for free through these 180 days, alongside my own transformation. Everyone else can follow the daily content and run the challenge with us using <b>#LockedIn180</b>. The five are the first members. The community grows from there.</p></details>
         <details><summary>Is the coaching really free?</summary><p>Yes. Five spots, zero cost. In return: total commitment, daily check-ins and honest effort. That's the price.</p></details>
         <details><summary>How are the five chosen?</summary><p>Seriousness first, starting point second. I read every application personally. Commitment, honesty and the "why" matter more than how fit you are today.</p></details>
@@ -648,5 +692,6 @@
   <script type="module" src="assets/js/scene.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/apply.js"></script>
+  <script src="assets/js/ux.js"></script>
 </body>
 </html>

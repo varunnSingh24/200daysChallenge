@@ -26,7 +26,11 @@
 
   const spotsLeft = Math.max(0, (CFG.spotsTotal || 5) - (CFG.spotsFilled || 0));
   const waitlist = CFG.applicationsOpen === false || spotsLeft === 0;
-  if (waitlist) submitBtn.textContent = "Join the waitlist 🔒";
+  const holdLabel = submitBtn.querySelector(".hold__label");
+  const HOLD_TEXT = waitlist ? "Hold to join the waitlist · ₹0" : "Hold to lock in · ₹0";
+  holdLabel.textContent = HOLD_TEXT;
+  const stepPill = document.querySelector(".form-steps__pill");
+  const holdHint = document.getElementById("holdHint");
 
   // ---------- Step navigation ----------
   function show(i, scroll = true) {
@@ -37,6 +41,8 @@
       s.classList.toggle("is-done", k < i);
     });
     progressEl.style.width = ((i + 1) / steps.length) * 100 + "%";
+    placePill();
+    updatePreview();
     prevBtn.disabled = i === 0;
     nextBtn.hidden = i === steps.length - 1;
     submitBtn.hidden = i !== steps.length - 1;
@@ -48,6 +54,110 @@
     }
   }
 
+  function placePill() {
+    const lab = stepLabels[current];
+    if (!stepPill || !lab) return;
+    stepPill.style.width = lab.offsetWidth + "px";
+    stepPill.style.transform = `translateX(${lab.offsetLeft}px)`;
+  }
+  window.addEventListener("resize", placePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+
+  // ---------- Inline validation (per field, as you go) ----------
+  const norm = (v) => v.trim().toUpperCase().replace(/\s+/g, " ");
+  function fieldMessage(el) {
+    const v = el.value.trim();
+    if (el.required && !v) return el.tagName === "SELECT" ? "Pick one." : "This one's required.";
+    if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "That email doesn't look right. Check for a typo.";
+    if (el.name === "phone" && v.replace(/\D/g, "").length < 10) return "Enter a full WhatsApp number, like +91 98765 43210.";
+    if (el.name === "instagram" && v && !/^@?[A-Za-z0-9._]{1,30}$/.test(v)) return "Just the handle, like @yourname.";
+    if (el.name === "age" && v && Number(v) < 18) return "Coaching is 18+ only. Follow the free daily content until then.";
+    if (el.type === "number" && v) {
+      const n = Number(v);
+      if (Number.isNaN(n) || (el.min && n < Number(el.min)) || (el.max && n > Number(el.max))) return `Enter a number between ${el.min} and ${el.max}.`;
+    }
+    if (el.name === "pledge" && v && norm(v) !== PLEDGE) return `Type exactly: ${PLEDGE}`;
+    return "";
+  }
+  function msgEl(field) {
+    let m = field.querySelector(".field__msg");
+    if (!m) { m = document.createElement("span"); m.className = "field__msg"; m.setAttribute("aria-live", "polite"); field.appendChild(m); }
+    return m;
+  }
+  function checkField(el, show = true) {
+    const field = el.closest(".field");
+    if (!field || el.classList.contains("hp")) return true;
+    const msg = fieldMessage(el);
+    const ok = !msg;
+    if (show) {
+      el.classList.toggle("is-invalid", !ok);
+      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      msgEl(field).textContent = ok ? "" : msg;
+      field.classList.toggle("is-ok", ok && !!el.value.trim());
+    }
+    return ok;
+  }
+  const textLike = "input:not([type=radio]):not([type=checkbox]):not([type=range]):not(.hp), select, textarea";
+  form.querySelectorAll(textLike).forEach((el) => {
+    el.addEventListener("blur", () => { if (el.value.trim() || el.dataset.touched) checkField(el); el.dataset.touched = "1"; });
+    el.addEventListener("input", () => { if (el.classList.contains("is-invalid") || el.closest(".field").classList.contains("is-ok")) checkField(el); });
+    el.addEventListener("change", () => checkField(el));
+  });
+
+  // ---------- Smart defaults ----------
+  form.phone.addEventListener("focus", () => { if (!form.phone.value.trim()) form.phone.value = "+91 "; });
+  form.phone.addEventListener("blur", () => { if (form.phone.value.trim() === "+91") form.phone.value = ""; });
+  form.instagram.addEventListener("blur", () => {
+    let v = form.instagram.value.trim().replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i, "").replace(/[/?].*$/, "");
+    if (v && !v.startsWith("@")) v = "@" + v;
+    form.instagram.value = v;
+    if (v) checkField(form.instagram);
+  });
+  form.city.addEventListener("blur", () => {
+    form.city.value = form.city.value.trim().replace(/\s+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  });
+  form.querySelectorAll(".quick__btn").forEach((b) => b.addEventListener("click", () => {
+    const el = form[b.dataset.fill];
+    el.value = b.dataset.value;
+    checkField(el);
+    saveDraft();
+    updatePreview();
+  }));
+
+  // City autocomplete (native datalist, matched as you type)
+  const CITIES = ["Mumbai","Pune","Delhi","New Delhi","Bengaluru","Hyderabad","Chennai","Kolkata","Ahmedabad","Surat","Jaipur","Lucknow","Kanpur","Nagpur","Indore","Thane","Navi Mumbai","Bhopal","Visakhapatnam","Patna","Vadodara","Ghaziabad","Ludhiana","Agra","Nashik","Faridabad","Meerut","Rajkot","Varanasi","Srinagar","Aurangabad","Dhanbad","Amritsar","Allahabad","Ranchi","Howrah","Coimbatore","Jabalpur","Gwalior","Vijayawada","Jodhpur","Madurai","Raipur","Kota","Guwahati","Chandigarh","Solapur","Mysuru","Gurugram","Noida","Kochi","Thiruvananthapuram","Dehradun","Bhubaneswar","Mangaluru","Goa","Kolhapur","Udaipur","Shimla","Jammu"];
+  const dl = document.getElementById("cityList");
+  if (dl) dl.innerHTML = CITIES.map((c) => `<option value="${c}"></option>`).join("");
+
+  // ---------- Live preview ----------
+  const pv = { name: document.getElementById("pvName"), meta: document.getElementById("pvMeta"), quote: document.getElementById("pvQuote"), bar: document.getElementById("pvBar"), foot: document.getElementById("pvFoot"), step: document.getElementById("pvStep"), pct: document.getElementById("pvPct") };
+  const GOALS = { fatloss: "Lose fat", muscle: "Build muscle", recomp: "Recomp", health: "Health & energy" };
+  function updatePreview() {
+    if (!pv.name) return;
+    const name = form.name.value.trim(), city = form.city.value.trim();
+    const g = form.querySelector('input[name="goal"]:checked');
+    const quote = form.day200.value.trim();
+    pv.name.textContent = name || "Your name"; pv.name.classList.toggle("is-empty", !name);
+    const meta = [city, g ? GOALS[g.value] : ""].filter(Boolean).join(" · ");
+    pv.meta.textContent = meta || "Your city · your goal"; pv.meta.classList.toggle("is-empty", !meta);
+    pv.quote.textContent = quote ? `Day 180: "${quote}"` : "";
+    pv.quote.hidden = !quote;
+    const req = Array.from(form.querySelectorAll("[required]")).filter((el) => !el.classList.contains("hp"));
+    const names = [...new Set(req.map((el) => el.name))];
+    const filled = names.filter((n) => {
+      const els = form.querySelectorAll(`[name="${n}"]`);
+      const el = els[0];
+      if (el.type === "radio") return !!form.querySelector(`input[name="${n}"]:checked`);
+      if (el.type === "checkbox") return el.checked;
+      return n === "pledge" ? norm(el.value) === PLEDGE : !!el.value.trim();
+    }).length;
+    const pct = Math.round((filled / names.length) * 100);
+    pv.bar.style.width = pct + "%";
+    pv.pct.textContent = pct + "%";
+    pv.foot.textContent = pct === 100 ? "Ready to lock in" : "complete";
+    pv.step.textContent = `Step ${current + 1} of ${steps.length}`;
+  }
+
   function validateStep(i) {
     const step = steps[i];
     let firstBad = null;
@@ -55,17 +165,8 @@
     step.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
 
     // text-like inputs
-    step.querySelectorAll("input:not([type=radio]):not([type=checkbox]):not(.hp), select, textarea").forEach((el) => {
-      const v = el.value.trim();
-      let bad = false;
-      if (el.required && !v) bad = true;
-      else if (el.minLength > 0 && v.length < el.minLength) { bad = true; msg = msg || `Give it more thought. At least ${el.minLength} characters.`; }
-      else if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { bad = true; msg = msg || "That email doesn't look right."; }
-      else if (el.type === "number" && v) {
-        const n = Number(v);
-        if (Number.isNaN(n) || (el.min && n < Number(el.min)) || (el.max && n > Number(el.max))) { bad = true; msg = msg || "Check that number."; }
-      } else if (el.name === "phone" && v.replace(/\D/g, "").length < 10) { bad = true; msg = msg || "Enter a valid WhatsApp number."; }
-      if (bad) { el.classList.add("is-invalid"); firstBad = firstBad || el; }
+    step.querySelectorAll(textLike).forEach((el) => {
+      if (!checkField(el)) firstBad = firstBad || el;
     });
 
     // radio groups
@@ -86,15 +187,14 @@
     // special rules
     if (i === 0) {
       const age = Number(form.age.value);
-      if (age && age < 18) { form.age.classList.add("is-invalid"); firstBad = firstBad || form.age; msg = "LockedIn coaching is 18+ only. Follow the free daily content instead, and apply when you're 18."; }
+      if (age && age < 18) { firstBad = firstBad || form.age; msg = "LockedIn coaching is 18+ only. Follow the free daily content instead, and apply when you're 18."; }
     }
     if (i === steps.length - 1) {
-      const p = form.pledge.value.trim().toUpperCase().replace(/\s+/g, " ");
-      if (p !== PLEDGE) { form.pledge.classList.add("is-invalid"); firstBad = firstBad || form.pledge; msg = msg || `Type exactly: ${PLEDGE}`; }
+      if (norm(form.pledge.value) !== PLEDGE) { firstBad = firstBad || form.pledge; msg = msg || `Type exactly: ${PLEDGE}`; }
     }
 
     if (firstBad) {
-      errorEl.textContent = msg || "Fill in everything. Half-answers don't get picked.";
+      errorEl.textContent = msg || "A few answers need fixing. They're marked in red.";
       firstBad.focus({ preventScroll: false });
       return false;
     }
@@ -131,10 +231,11 @@
   });
   form.addEventListener("input", (e) => {
     const el = e.target;
-    el.classList.remove("is-invalid");
+    if (el.type === "radio" || el.type === "checkbox") el.classList.remove("is-invalid");
     const chips = el.closest(".chips"); if (chips) chips.classList.remove("is-invalid");
     const chk = el.closest(".check"); if (chk) chk.classList.remove("is-invalid");
     saveDraft();
+    updatePreview();
   });
 
   // ---------- Draft persistence (per-browser convenience) ----------
@@ -221,6 +322,46 @@
     ].join("\n");
   }
 
+  // ---------- Hold to confirm ----------
+  const HOLD_MS = 1200;
+  let held = false, holdStart = 0, holdRaf = 0;
+  function holdFrame(t) {
+    const p = Math.min(1, (t - holdStart) / HOLD_MS);
+    submitBtn.style.setProperty("--hold", p);
+    if (p >= 1) { stopHold(true); return; }
+    holdRaf = requestAnimationFrame(holdFrame);
+  }
+  function startHold() {
+    if (submitBtn.classList.contains("is-sending") || holdRaf) return;
+    if (!validateStep(current)) return;
+    holdHint.hidden = true;
+    submitBtn.classList.add("is-holding");
+    holdStart = performance.now();
+    holdRaf = requestAnimationFrame(holdFrame);
+    if (navigator.vibrate) try { navigator.vibrate(10); } catch (_) {}
+  }
+  function stopHold(done) {
+    cancelAnimationFrame(holdRaf); holdRaf = 0;
+    submitBtn.classList.remove("is-holding");
+    if (done) {
+      held = true;
+      if (navigator.vibrate) try { navigator.vibrate([20, 40, 30]); } catch (_) {}
+      form.requestSubmit ? form.requestSubmit(submitBtn) : submitBtn.click();
+    } else {
+      submitBtn.style.setProperty("--hold", 0);
+    }
+  }
+  submitBtn.addEventListener("pointerdown", (e) => { if (e.button === 0) { submitBtn.setPointerCapture(e.pointerId); startHold(); } });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => submitBtn.addEventListener(t, () => { if (holdRaf) { stopHold(false); holdHint.hidden = false; } }));
+  submitBtn.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(); } else if (e.key === " " || e.key === "Enter") e.preventDefault(); });
+  submitBtn.addEventListener("keyup", (e) => { if ((e.key === " " || e.key === "Enter") && holdRaf) { stopHold(false); holdHint.hidden = false; } });
+  submitBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+  // A plain click (or Enter in a field) never submits: only a completed hold does
+  submitBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (!submitBtn.classList.contains("is-sending") && !holdRaf && Number(getComputedStyle(submitBtn).getPropertyValue("--hold") || 0) < 1) holdHint.hidden = false;
+  });
+
   // ---------- Submit ----------
   async function send(payload, text) {
     const provider = (FORM_CFG.provider || "email").toLowerCase();
@@ -258,7 +399,9 @@
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!validateStep(current)) return;
+    if (!held) { if (validateStep(current)) holdHint.hidden = false; return; }
+    held = false;
+    if (!validateStep(current)) { submitBtn.style.setProperty("--hold", 0); return; }
     const d = collect();
     const done = document.getElementById("formDone");
 
@@ -270,10 +413,16 @@
     const payload = { ...d, ...sc, flags: sc.flags.join(", "), waitlist: waitlist ? "yes" : "no", submittedAt: new Date().toISOString() };
     const text = summaryText(d, sc);
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Locking in…";
+    // Button turns into the progress bar while the application is sent
+    submitBtn.classList.add("is-sending");
+    submitBtn.setAttribute("aria-label", "Sending your application");
+    submitBtn.style.setProperty("--hold", 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => submitBtn.style.setProperty("--hold", 0.85)));
+    const t0 = performance.now();
     try {
       const res = await send(payload, text);
+      submitBtn.style.setProperty("--hold", 1);
+      await new Promise((r) => setTimeout(r, Math.max(450, 900 - (performance.now() - t0))));
       try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
       try { sessionStorage.setItem("lockedin.firstName", (d.name || "").split(/\s+/)[0]); } catch (_) {}
       const thankYou = "thank-you.html" + (waitlist ? "?waitlist=1" : "");
@@ -299,10 +448,13 @@
     } catch (err) {
       console.error(err);
       errorEl.textContent = "Couldn't send right now. Check your connection and try again. Your answers are saved.";
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Lock in my application 🔒";
+      submitBtn.classList.remove("is-sending");
+      submitBtn.removeAttribute("aria-label");
+      submitBtn.style.setProperty("--hold", 0);
+      holdLabel.textContent = HOLD_TEXT;
     }
   });
 
   show(0, false);
+  updatePreview();
 })();
